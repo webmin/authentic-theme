@@ -18,6 +18,9 @@ my $has_tar = has_command('tar');
 my $do_zip = ($in{'do_zip'} eq '1' ? 1 : 0);
 my $extension = (($has_zip && $do_zip && !test_all_items_query()) ? "zip" : "tar.gz");
 my $filename = $in{'filename'};
+
+# Collapse repeated dots, as tempname() returns a random path for ".."
+$filename =~ s/\.{2,}/./g if ($in{'download'} ne '2');
 my $target_dir = tempname("$filename");
 my $target = "$target_dir/$filename.$extension";
 
