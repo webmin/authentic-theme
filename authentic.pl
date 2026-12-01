@@ -1096,38 +1096,43 @@ sub theme_ui_hr
     return $rv;
 }
 
+# theme_ui_alert_box(message, type, [style], [new-line], [title], [icon])
+# Returns an alert with an optional title.
 sub theme_ui_alert_box
 {
     my ($msg, $class, $style, $new_line, $desc_to_title, $desc_icon) = @_;
-    my ($rv, $type, $tmsg, $fa);
+    my ($rv, $type, $fa);
 
     if ($class eq "success") {
-        $type = 'alert-success', $tmsg = ($theme_text{'theme_global_success'} . '!'), $fa = 'fa-check-circle';
+        $type = 'alert-success', $fa = 'fa-check-circle';
     } elsif ($class eq "info") {
-        $type = 'alert-info', $tmsg = ($theme_text{'theme_global_info'} . '!'), $fa = 'fa-info-circle';
+        $type = 'alert-info', $fa = 'fa-info-circle';
     } elsif ($class eq "warn") {
-        $type = 'alert-warning', $tmsg = ($theme_text{'theme_global_warning'} . '!'),
+        $type = 'alert-warning',
           $fa = 'fa2 fa2-warning fa-1_15x margined-left--2';
     } elsif ($class eq "danger") {
-        $type = 'alert-danger', $tmsg = ($theme_text{'theme_xhred_global_error'} . '!'), $fa = 'fa-bolt';
+        $type = 'alert-danger', $fa = 'fa-bolt';
     } elsif ($class eq "danger-fatal") {
-        $type = 'alert-danger-fatal', $tmsg = ($theme_text{'theme_xhred_global_error_fatal'} . '!'),
+        $type = 'alert-danger-fatal',
           $fa = 'fa-exclamation-triangle';
     }
 
-    my $tmsg_space = " ";
-    if (defined($desc_to_title)) {
-        $tmsg       = $desc_to_title || '';
-        $tmsg_space = '' if (!$tmsg);
-    }
+    my $tmsg = $desc_to_title || '';
 
     if ($desc_icon) {
         $fa = $desc_icon;
     }
 
+    # Keep the icon and title inside a leading form.
+    my $form_start = $msg =~ s/^(\s*<form\b[^>]*>)//i ? $1 : '';
     $rv .= '<div class="alert ' . $type . '" style=" ' . $style . '">' . "\n";
-    $rv .= '<i class="fa fa-fw ' . $fa . '"></i>' . $tmsg_space . '<strong>' . $tmsg . '</strong>';
-    $rv .= ($new_line ? '<br>' : ($tmsg_space ? '&nbsp;' : '')) . "\n";
+    $rv .= $form_start;
+    $rv .= '<i class="fa fa-fw ' . $fa . '"></i>';
+    if ($tmsg) {
+        $rv .= ' <strong>' . $tmsg . '</strong>';
+        $rv .= $new_line ? '<br>' : '&nbsp;';
+    }
+    $rv .= "\n";
     $msg =~ s/button class="btn/button class="btn btn-tiny/gm;
     $msg =~ s/input class="ui_submit/input class="ui_submit btn btn-default btn-xs/gm;
     $rv .= $msg . "\n";
