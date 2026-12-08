@@ -1,4 +1,7 @@
 ## Changelog
+#### Version 26.81 (December, 2026)
+* Fix GPG key listing to use the configured Unix user in File Manager module
+
 #### Version 26.80 (November 21, 2026)
 * Add support for Terminal module color preferences
 * Add support for the new Cloudmin navigation, graphical console and live virtual machine controls

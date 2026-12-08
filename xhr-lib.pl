@@ -758,6 +758,16 @@ if (post_has('xhr-')) {
 	elsif ($in{'xhr-get_gpg_keys'} eq '1') {
 		my $module = 'filemin';    # $in{'xhr-get_gpg_keys_cmodule'};
 		exit if (!foreign_available($module));
+
+		# List keys as File Manager's Unix user, unless it works as
+		# root, so gpg never reads a user's own settings as root
+		if (supports_users()) {
+			my %access = get_module_acl(undef, $module);
+			my @user_info = xhr_filemin_acl_user_info(\%access);
+			if (!@user_info || $user_info[2]) {
+				xhr_switch_to_user_info(\@user_info) || exit;
+				}
+			}
 		my $jailed_user = get_fm_jailed_user($module, 1);
 		my ($public, $gpgpath) =
 		    get_user_allowed_gpg_keys($jailed_user,
