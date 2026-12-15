@@ -48,7 +48,7 @@ sub theme_settings_raw
                        'settings_roundish_content',
                        'settings_content_margin_multiplier',
                        'settings_right_table_force_single_column',
-                       'settings_right_table_links_type',
+                       'settings_right_table_links_display',
                        'settings_right_table_links_sorted',
                        'settings_right_table_animate_icons',
                        'settings_right_table_grayscaled_icons',
@@ -618,11 +618,12 @@ sub theme_settings_format
             [2, $theme_text{"${realtime_pref}history2"}],
             [0, $text{'no'}]
         ]);
-    } elsif ($k eq 'settings_right_table_links_type') {
+    } elsif ($k eq 'settings_right_table_links_display') {
         $v = ui_radio($k,
                       $v,
-                      [[2, $theme_text{'settings_right_table_links_type_2'}],
-                       [1, $theme_text{'settings_right_table_links_type_1'}],
+                      [[3, $theme_text{'settings_right_table_links_display_3'}],
+                       [2, $theme_text{'settings_right_table_links_display_2'}],
+                       [1, $theme_text{'settings_right_table_links_display_1'}],
                       ]);
     }
     my $description = $theme_text{ $k . '_description' };

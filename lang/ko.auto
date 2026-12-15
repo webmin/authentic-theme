@@ -1180,9 +1180,9 @@ theme_xhred_filemanager_context_prop_show_all=모든 속성보기
 
 # 19.84
 settings_right_table_force_single_column=단일 열 모드 강제 적용
-settings_right_table_links_type=테이블 링크 표시 유형
-settings_right_table_links_type_2=텍스트가 있는 큰 아이콘
-settings_right_table_links_type_1=툴팁 텍스트가 있는 작은 아이콘
+settings_right_table_links_display=테이블 링크 표시 유형
+settings_right_table_links_display_2=텍스트가 있는 큰 아이콘
+settings_right_table_links_display_1=툴팁 텍스트가 있는 작은 아이콘
 settings_right_table_animate_icons=테이블 아이콘 링크에 대한 애니메이션 표시
 settings_right_table_grayscaled_icons=마우스를 가져가지 않는 한 테이블 아이콘 링크를 회색조로 표시
 theme_xhred_upload_initial_info_dir=여기에 디렉토리를 끌어다 놓거나 클릭하여 선택하십시오

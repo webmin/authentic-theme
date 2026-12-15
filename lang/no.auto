@@ -166,9 +166,9 @@ theme_xhred_filemanager_context_prop_show_all=Vis alle eiendommer
 
 # 19.84
 settings_right_table_force_single_column=Tving frem modus for én kolonne
-settings_right_table_links_type=Tabelllenker viser type
-settings_right_table_links_type_2=Store ikoner med tekst
-settings_right_table_links_type_1=Små ikoner med verktøytips
+settings_right_table_links_display=Tabelllenker viser type
+settings_right_table_links_display_2=Store ikoner med tekst
+settings_right_table_links_display_1=Små ikoner med verktøytips
 settings_right_table_animate_icons=Vis animasjon på musen for lenker til tabellikon
 settings_right_table_grayscaled_icons=Vis koblinger for tabellikon i gråtoner med mindre du holder markøren
 theme_xhred_upload_initial_info_dir=Dra og slipp en katalog her eller klikk for å velge

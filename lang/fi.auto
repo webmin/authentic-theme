@@ -1180,9 +1180,9 @@ theme_xhred_filemanager_context_prop_show_all=Näytä kaikki ominaisuudet
 
 # 19.84
 settings_right_table_force_single_column=Pakota yhden sarakkeen tila
-settings_right_table_links_type=Taulukolinkkien näyttötyyppi
-settings_right_table_links_type_2=Suuret kuvakkeet tekstillä
-settings_right_table_links_type_1=Pienet kuvakkeet työkaluvinkillä
+settings_right_table_links_display=Taulukolinkkien näyttötyyppi
+settings_right_table_links_display_2=Suuret kuvakkeet tekstillä
+settings_right_table_links_display_1=Pienet kuvakkeet työkaluvinkillä
 settings_right_table_animate_icons=Näytä pöydän kuvakkeen linkkien päällä oleva animaatio
 settings_right_table_grayscaled_icons=Näytä taulukon kuvakkeiden linkit harmaasävyinä, ellei niitä vedetä
 theme_xhred_upload_initial_info_dir=Vedä ja pudota hakemisto tähän tai valitse napsauttamalla

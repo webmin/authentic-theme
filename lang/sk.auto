@@ -1180,9 +1180,9 @@ theme_xhred_filemanager_context_prop_show_all=Zobraziť všetky vlastnosti
 
 # 19.84
 settings_right_table_force_single_column=Vynútiť režim jedného stĺpca
-settings_right_table_links_type=Typ zobrazenia odkazov na tabuľky
-settings_right_table_links_type_2=Veľké ikony s textom
-settings_right_table_links_type_1=Malé ikony s textom popisu
+settings_right_table_links_display=Typ zobrazenia odkazov na tabuľky
+settings_right_table_links_display_2=Veľké ikony s textom
+settings_right_table_links_display_1=Malé ikony s textom popisu
 settings_right_table_animate_icons=Zobraziť odkazy pri ikonách tabuľky na animáciu pri hovore
 settings_right_table_grayscaled_icons=Zobraziť odkazy na ikony tabuliek v odtieňoch sivej, pokiaľ nie sú umiestnené myšou
 theme_xhred_upload_initial_info_dir=Presuňte sem adresár alebo ho kliknutím vyberte

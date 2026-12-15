@@ -1180,9 +1180,9 @@ theme_xhred_filemanager_context_prop_show_all=Показати всі власт
 
 # 19.84
 settings_right_table_force_single_column=Примусово встановлювати режим одного стовпця
-settings_right_table_links_type=Тип відображення посилань на таблицю
-settings_right_table_links_type_2=Великі значки з текстом
-settings_right_table_links_type_1=Невеликі значки з текстом підказки
+settings_right_table_links_display=Тип відображення посилань на таблицю
+settings_right_table_links_display_2=Великі значки з текстом
+settings_right_table_links_display_1=Невеликі значки з текстом підказки
 settings_right_table_animate_icons=Показувати анімацію при наведенні курсора для посилань на піктограми таблиці
 settings_right_table_grayscaled_icons=Показувати посилання на значок таблиці у відтінках сірого, якщо не навести курсор миші
 theme_xhred_upload_initial_info_dir=Перетягніть сюди каталог або клацніть, щоб вибрати

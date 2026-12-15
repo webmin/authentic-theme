@@ -368,11 +368,16 @@ sub theme_ui_upload
       ($tags ? " " . $tags : "") . ">";
 }
 
+# theme_icons_table(&links, &titles, &icons, [columns], [href], [width],
+#                   [height], [&befores], [&afters])
+# Prints a set of links as tiles, large icons, small icons or plain links,
+# depending on the table links display type.
 sub theme_icons_table {
     my ($links, $titles, $icons, $cols, $href, $width, $height, $befores, $afters) = @_;
-    my $lt           = $theme_config{'settings_right_table_links_type'};
+    my $lt           = $theme_config{'settings_right_table_links_display'};
     my $sm           = $lt eq '1' ? ' small-icons' : undef;
     my $nl           = $lt eq '0' ? 1              : undef;
+    my $tl           = $lt eq '3' ? 1              : undef;
     my $icons_sorted = $theme_config{'settings_right_table_links_sorted'} eq 'true' ? 1 : 0;
 
     # Sort links, titles, and icons
@@ -413,6 +418,22 @@ sub theme_icons_table {
 
         print "</div>";
         print "</div>";
+    } elsif ($tl) {
+        # Print tiles with a small icon beside the title. The grid chooses
+        # its columns from the space available on the page.
+        my $gs = $theme_config{'settings_right_table_grayscaled_icons'} ne 'false' ? ' grayscaled' : '';
+        my $an = $theme_config{'settings_right_table_animate_icons'} ne 'false'    ? ' animated'   : '';
+        print "<div class=\"icons-tiles$gs$an\">\n";
+
+        # Only icons printed for this grid become tiles. An icon a module
+        # prints on its own keeps the large icon layout its page is built for.
+        local $main::theme_icons_table_tiles = 1;
+        for my $i (0 .. $#$links) {
+            &generate_icon($icons->[$i], $titles->[$i], $links->[$i],
+                ref($href) ? $href->[$i] : $href,
+                $width, $height, $befores->[$i], $afters->[$i]);
+        }
+        print "</div>\n";
     } else {
         # Print icons
         my $ff;
@@ -441,10 +462,14 @@ sub theme_icons_table {
     }
 }
 
+# theme_generate_icon(image, title, [link], [href], [width], [height],
+#                     [before-title], [after-title])
+# Prints one icon link. Inside a grid of tiles it is a tile, and elsewhere a
+# large or small icon.
 sub theme_generate_icon
 {
     my ($icon_url, $title, $link, $href, $width, $height, $before, $after) = @_;
-    my $lt = $theme_config{'settings_right_table_links_type'};
+    my $lt = $theme_config{'settings_right_table_links_display'};
     my $grayscaled_table_icons = ($theme_config{'settings_right_table_grayscaled_icons'} ne 'false' ? 0 : 1);
     my $animate_table_icons = ($theme_config{'settings_right_table_animate_icons'} ne 'false' ? 0 :
                                  1);
@@ -452,7 +477,57 @@ sub theme_generate_icon
         'class' => 'ui_icon', 'src' => $icon_url, 'alt' => ''
     });
 
-    if ($lt eq '1') {
+    if ($main::theme_icons_table_tiles) {
+        my $attrs = "href=\"" . &quote_escape($link) . "\"" . ($href ? " $href" : "");
+        if ($link && !$before && !$after) {
+            # The whole tile is the link
+            print "<a data-icon-tile class=\"icon_link\" $attrs>$image<span>$title</span></a>\n";
+        } else {
+            # Keep checkboxes and secondary links outside the primary link
+            my $tools = '';
+            if ($after) {
+                # Links to edit or log out become small buttons for the right
+                # edge of the tile, named by their own text
+                $after =~ s{<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>(.*?)</a>}{
+                    my ($aattrs, $label) = ($1, $2);
+                    my $icon = $aattrs =~ /href=["']?[^"'>\s]*\blogout/i ? 'fa-sign-out text-danger' :
+                               $aattrs =~ /href=["']?[^"'>\s]*\bedit/i   ? 'fa-tune' : undef;
+                    if ($icon) {
+                        $label =~ s/<[^>]*>//g;
+                        $label =~ s/^\s*\(?\s*|\s*\)?\s*$//g;
+                        $label = &quote_escape(ucfirst($label));
+                        $aattrs =~ s/\s*\bclass=(["']).*?\1//i;
+                        $tools .= "<a class=\"icon_tile_link\"$aattrs title=\"$label\" aria-label=\"$label\">" .
+                                  "<i class=\"fa fa-fw $icon\"></i></a>";
+                        '';
+                    } else {
+                        "<a$aattrs>$label</a>";
+                    }
+                }gise;
+
+                # Other links stay as small text links without brackets,
+                # instead of becoming buttons like other links on a page
+                $after =~ s/(class=["'][^"']*)\bui_link\b/$1icon_tile_link/g;
+                $after =~ s/>\s*\(([^()<>]*)\)\s*</>$1</g;
+
+                # Only spacing is left when every link has become a button
+                $after =~ s/^(?:\s|<br\s*\/?>|&nbsp;)+$//i if ($tools);
+            }
+            if ($link) {
+                $title = "<a class=\"icon_link\" $attrs>$title</a>";
+                $image = "<a class=\"icon_link\" $attrs tabindex=\"-1\" aria-hidden=\"true\">$image</a>";
+            }
+            my $text = "<span>$title$after</span>";
+            if ($tools) {
+                # A checkbox joins the buttons at the right edge
+                $text .= "<span class=\"icon_tile_tools\">$before$tools</span>";
+            } elsif ($before) {
+                # A checkbox on its own gets a column beside the text
+                $text = "<span class=\"icon_tile_parts\">$before$text</span>";
+            }
+            print "<div data-icon-tile>$image$text</div>\n";
+        }
+    } elsif ($lt eq '1') {
         print '<div class="col-xs-1 small-icons-container' .
           (!$_[6] && !$_[7] ? ' forged-xx-skip' : ' gl-icon-container') .
           '' . (!$grayscaled_table_icons && ' grayscaled') . '' . (!$animate_table_icons && ' animated') .

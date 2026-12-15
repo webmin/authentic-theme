@@ -1180,9 +1180,9 @@ theme_xhred_filemanager_context_prop_show_all=Покажи всички имот
 
 # 19.84
 settings_right_table_force_single_column=Принудителен режим на една колона
-settings_right_table_links_type=Тип на показване на връзки към таблица
-settings_right_table_links_type_2=Големи икони с текст
-settings_right_table_links_type_1=Малки икони с текст на подсказка
+settings_right_table_links_display=Тип на показване на връзки към таблица
+settings_right_table_links_display_2=Големи икони с текст
+settings_right_table_links_display_1=Малки икони с текст на подсказка
 settings_right_table_animate_icons=Показване на анимация при задържане на курсора за връзки към икона на таблица
 settings_right_table_grayscaled_icons=Показвайте връзките към иконата на таблицата в сивата скала, освен ако не ги задържите
 theme_xhred_upload_initial_info_dir=Плъзнете и пуснете директория тук или щракнете, за да изберете

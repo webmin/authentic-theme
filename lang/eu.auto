@@ -1180,9 +1180,9 @@ theme_xhred_filemanager_context_prop_show_all=Erakutsi propietate guztiak
 
 # 19.84
 settings_right_table_force_single_column=Behartu zutabe bakarreko modua
-settings_right_table_links_type=Taulako estekak bistaratzeko mota
-settings_right_table_links_type_2=Testuarekin ikono handiak
-settings_right_table_links_type_1=Aholku testua duten ikono txikiak
+settings_right_table_links_display=Taulako estekak bistaratzeko mota
+settings_right_table_links_display_2=Testuarekin ikono handiak
+settings_right_table_links_display_1=Aholku testua duten ikono txikiak
 settings_right_table_animate_icons=Erakutsi pasatzean animazioa taulako ikonoen esteketarako
 settings_right_table_grayscaled_icons=Erakutsi taulako ikonoen estekak grisen eskalan, kokatu ezean
 theme_xhred_upload_initial_info_dir=Arrastatu eta jaregin direktorio bat hemen edo egin klik hautatzeko

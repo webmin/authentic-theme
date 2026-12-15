@@ -18,7 +18,7 @@ var
     settings_content_margin_multiplier_top = 1,
     settings_content_margin_multiplier_side = 1,
     settings_right_table_force_single_column = false,
-    settings_right_table_links_type = 2,
+    settings_right_table_links_display = 3,
     settings_right_table_grayscaled_icons = true,
     settings_right_table_animate_icons = false,
     settings_right_table_links_sorted = false,

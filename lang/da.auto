@@ -1093,9 +1093,9 @@ theme_xhred_filemanager_context_prop_show_all=Vis alle egenskaber
 
 # 19.84
 settings_right_table_force_single_column=Tving enkeltkolonnetilstand
-settings_right_table_links_type=Tabellinks viser type
-settings_right_table_links_type_2=Store ikoner med tekst
-settings_right_table_links_type_1=Små ikoner med værktøjstiptekst
+settings_right_table_links_display=Tabellinks viser type
+settings_right_table_links_display_2=Store ikoner med tekst
+settings_right_table_links_display_1=Små ikoner med værktøjstiptekst
 settings_right_table_animate_icons=Vis on-hover-animation for tabelikon-links
 settings_right_table_grayscaled_icons=Vis links til tabelikon i gråtoner, medmindre du holder markøren
 theme_xhred_upload_initial_info_dir=Træk og slip en mappe her, eller klik for at vælge
