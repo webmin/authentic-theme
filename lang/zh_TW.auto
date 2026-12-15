@@ -48,6 +48,7 @@ left_statistics=系統統計
 
 login_danger=危險！
 login_message=您必須輸入用戶名和密碼才能登錄到服務器
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=如果您的帳戶設定了恢復電子郵件，您可以使用此表單向自己發送密碼重設連結
 reset_message=您即將重設使用者 <tt>$1</tt> 的密碼
 theme_xhred_login_pass=密碼
@@ -432,6 +433,7 @@ theme_xhred_filemanager_new_tab=添加新標籤頁（Ctrl +空格鍵）
 theme_xhred_datatable_no_search_results=<span class=“h5”>未找到結果</span> <br>嘗試其他搜索
 
 theme_xhred_filemanager_buffer_error=無法將文件粘貼到緩衝區-權限被拒絕。
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
 
 filemanager_create_object_exists=$3 <tt>$1</tt>已存在於<tt>$2</tt>中
 filemanager_create_object_denied=無法在<tt>$2</tt>中創建 $3 <tt>$1</tt> - 權限被拒絕： $4 。
@@ -676,6 +678,7 @@ theme_xhred_global_reauthenticate=重新認證
 
 # 19.04
 settings_sysinfo_real_time_status=啟用實時監控
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
 theme_xhred_global_redirecting=重新導向
 
 # 19.05
@@ -963,7 +966,9 @@ theme_xhred_global_decrypt=解密
 filemanager_archive_password_required=解密檔案所需的密碼
 filemanager_archive_password_wrong=提供的密碼不正確
 filemanager_archive_file_not_found=文件不存在
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
 filemanager_archive_gpg_private_error=沒有可用的秘密密鑰或密鑰的密碼短語不正確
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 theme_xhred_filemanager_errors_extraction=提取時發生以下錯誤
 theme_xhred_filemanager_extract_option_delete_afterwards=成功提取後刪除檔案
 
@@ -1181,8 +1186,9 @@ theme_xhred_filemanager_context_prop_show_all=顯示所有屬性
 # 19.84
 settings_right_table_force_single_column=強制單列模式
 settings_right_table_links_display=表格鏈接顯示類型
-settings_right_table_links_display_2=帶文字的大圖標
-settings_right_table_links_display_1=帶有工具提示文本的小圖標
+settings_right_table_links_display_3=標題旁的圖標
+settings_right_table_links_display_2=標題上方的圖標
+settings_right_table_links_display_1=僅圖示
 settings_right_table_animate_icons=顯示表格圖標鏈接的懸停動畫
 settings_right_table_grayscaled_icons=除非懸停，否則以灰度顯示表格圖標鏈接
 theme_xhred_upload_initial_info_dir=將目錄拖放到此處或單擊以選擇
@@ -1296,7 +1302,8 @@ theme_xhred_filemanager_context_acls=更改訪問控制列表
 theme_xhred_filemanager_changing_acls=更改訪問控制列表。
 theme_xhred_filemanager_successful_acls_with_errors=尚未為所有對象成功更改訪問控制列表：
 theme_xhred_filemanager_successful_acls=訪問控制列表已成功更改。
-theme_download_error=下載文件時出錯，因為它在允許的目錄之外：$1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=幫助 (F1)
@@ -1458,3 +1465,7 @@ theme_xhred_global_filter_and_search=輸入文字篩選此頁面，或按 Enter 
 
 #26.30
 settings_roundish_radius=圓角半徑
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

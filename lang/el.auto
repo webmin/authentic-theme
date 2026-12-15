@@ -48,6 +48,7 @@ left_statistics=Στατιστικές συστήματος
 
 login_danger=Κίνδυνος!
 login_message=Πρέπει να εισαγάγετε ένα όνομα χρήστη και έναν κωδικό πρόσβασης για να συνδεθείτε στον διακομιστή
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=Εάν ο λογαριασμός σας έχει ορίσει διεύθυνση ηλεκτρονικού ταχυδρομείου ανάκτησης, μπορείτε να χρησιμοποιήσετε αυτήν τη φόρμα για να στείλετε στον εαυτό σας έναν σύνδεσμο επαναφοράς κωδικού πρόσβασης
 reset_message=Πρόκειται να επαναφέρετε τον κωδικό πρόσβασης για τον χρήστη <tt>$1</tt> στο
 theme_xhred_login_pass=Κωδικός πρόσβασης
@@ -432,6 +433,7 @@ theme_xhred_filemanager_new_tab=Προσθήκη νέας καρτέλας (Alt 
 theme_xhred_datatable_no_search_results=<span class="h5">Δεν βρέθηκαν αποτελέσματα</span> <br> Δοκιμάστε μια διαφορετική αναζήτηση
 
 theme_xhred_filemanager_buffer_error=Αποτυχία επικόλλησης αρχείων στο buffer - απορρίφθηκε η άδεια.
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
 
 filemanager_create_object_exists=$3 <tt>$1</tt> υπάρχει ήδη σε <tt>$2</tt>
 filemanager_create_object_denied=Δεν είναι δυνατή η δημιουργία $3 <tt>$1</tt> σε <tt>$2</tt> - η άδεια δεν επιτρέπεται : $4.
@@ -676,6 +678,7 @@ theme_xhred_global_reauthenticate=Επαληθεύστε ξανά τον έλε�
 
 # 19.04
 settings_sysinfo_real_time_status=Ενεργοποίηση παρακολούθησης σε πραγματικό χρόνο
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
 theme_xhred_global_redirecting=Ανακατεύθυνση
 
 # 19.05
@@ -963,7 +966,9 @@ theme_xhred_global_decrypt=Αποκρυπτογράφηση
 filemanager_archive_password_required=Απαιτείται κωδικός πρόσβασης για την αποκρυπτογράφηση του αρχείου
 filemanager_archive_password_wrong=Ο κωδικός πρόσβασης που παρέχεται είναι λανθασμένος
 filemanager_archive_file_not_found=Το αρχείο δεν υπάρχει
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
 filemanager_archive_gpg_private_error=Δεν υπάρχει διαθέσιμο μυστικό κλειδί ή η φράση πρόσβασης του κλειδιού δεν είναι σωστή
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 theme_xhred_filemanager_errors_extraction=Παρουσιάστηκαν τα ακόλουθα σφάλματα κατά την εξαγωγή
 theme_xhred_filemanager_extract_option_delete_afterwards=Διαγράψτε το αρχείο μετά την επιτυχή εξαγωγή
 
@@ -1181,8 +1186,9 @@ theme_xhred_filemanager_context_prop_show_all=Εμφάνιση όλων των �
 # 19.84
 settings_right_table_force_single_column=Επιβολή λειτουργίας μίας στήλης
 settings_right_table_links_display=Τύπος εμφάνισης συνδέσμων πίνακα
-settings_right_table_links_display_2=Μεγάλα εικονίδια με κείμενο
-settings_right_table_links_display_1=Μικρά εικονίδια με κείμενο επεξήγησης εργαλείου
+settings_right_table_links_display_3=Εικονίδιο δίπλα στον τίτλο
+settings_right_table_links_display_2=Εικονίδιο πάνω από τον τίτλο
+settings_right_table_links_display_1=Μόνο εικονίδιο
 settings_right_table_animate_icons=Εμφάνιση κινούμενης εικόνας για συνδέσμους εικονιδίων πίνακα
 settings_right_table_grayscaled_icons=Εμφάνιση συνδέσμων εικονιδίων πίνακα σε κλίμακα του γκρι, εκτός εάν είναι τοποθετημένη σε πτέρυγα
 theme_xhred_upload_initial_info_dir=Σύρετε και αποθέστε έναν κατάλογο εδώ ή κάντε κλικ για επιλογή
@@ -1296,7 +1302,8 @@ theme_xhred_filemanager_context_acls=Αλλαγή λίστας ελέγχου π
 theme_xhred_filemanager_changing_acls=Αλλαγή λίστας ελέγχου πρόσβασης.
 theme_xhred_filemanager_successful_acls_with_errors=Η λίστα ελέγχου πρόσβασης δεν έχει αλλάξει με επιτυχία για όλα τα αντικείμενα:
 theme_xhred_filemanager_successful_acls=Η λίστα ελέγχου πρόσβασης άλλαξε με επιτυχία.
-theme_download_error=Σφάλμα κατά τη λήψη του αρχείου επειδή βρίσκεται εκτός του επιτρεπόμενου καταλόγου  : $1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=Βοήθεια (F1)
@@ -1458,3 +1465,7 @@ theme_xhred_global_filter_and_search=Πληκτρολογήστε για να φ
 
 #26.30
 settings_roundish_radius=Ακτίνα στρογγυλεμένης γωνίας
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

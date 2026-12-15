@@ -1,4 +1,5 @@
 body_cputype1=$5, $8 cœur
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=Si votre compte dispose d'une adresse e-mail de récupération, vous pouvez utiliser ce formulaire pour vous envoyer un lien de réinitialisation de mot de passe
 reset_message=Vous êtes sur le point de réinitialiser le mot de passe de l'utilisateur <tt>$1</tt> sur
 login_recover=Demander une réinitialisation du mot de passe
@@ -54,6 +55,8 @@ theme_xhred_database_objects_selected_delete2=Supprimer les tables sélectionné
 
 theme_xhred_filemanager_new_tab=Ajouter un nouvel onglet (Alt + Espace)
 
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
+
 filemanager_create_object_exists=$3 <tt>$1</tt> existe déjà dans <tt>$2</tt>
 filemanager_create_object_denied=Impossible de créer $3 <tt>$1</tt> dans <tt>$2</tt> - autorisation refusée : $4.
 
@@ -86,6 +89,9 @@ theme_xhred_global_auto=Auto
 
 settings_webmin_default_module=Page par défaut pour Webmin
 
+# 19.04
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
+
 # 19.09
 theme_git_patch_incompatible_message_desc=Il pourrait y avoir des changements incompatibles, qui pourraient empêcher le thème de fonctionner comme prévu. Il n'est pas possible de poursuivre l'opération de mise à niveau à l'aide de l'interface utilisateur.
 
@@ -99,6 +105,8 @@ settings_hotkey_slider=Basculer l'état du curseur latéral
 settings_leftmenu_custom_links_description=Il est possible d'injecter des liens supplémentaires personnalisés dans le menu de navigation. <br><br> Les clés <em>titre</em>, <em>lien</em> et <em>icône</em> sont obligatoires ; en option, vous pouvez définir dans quel mode de connexion un lien sera affiché, en spécifiant la clé de <em>niveau</em>, avec des valeurs, dans une liste séparée par des virgules, contenant : <br><br> <em>0</em > - connexion administrateur ; <br><em>1</em> - connexion du revendeur ;<br><em>2</em> - connexion du propriétaire du serveur ;<br><em>3</em> - connexion de l'utilisateur ;<br><em>4</em>- connexion du propriétaire du système.<br><br> Vous devrez transmettre un objet JSON valide sous forme de chaîne, comme dans l'exemple ci-dessous.<hr><pre data-json>{"extra":[{"title": "Google Mail", "link": "https://gmail.com/", "icon": "google", "level": "0,1,2,3,4"}, {"title": "BIND DNS Server", "link": "/bind8", "icon": "server"}, {"title": "Usermin", "link": "/", "icon": "envelope", "port": "20000", "target": "_blank"}]}</pre>
 
 theme_xhred_filemanager_mass_selected_for_delete=Tous les éléments du répertoire %1
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 
 # 19.61
 settings_hotkey_shell2=Ouvrir le shell de commande
@@ -167,8 +175,9 @@ theme_xhred_filemanager_context_prop_show_all=Afficher toutes les propriétés
 # 19.84
 settings_right_table_force_single_column=Mode de force à une seule colonne
 settings_right_table_links_display=Type d'affichage des liens de table
-settings_right_table_links_display_2=Grandes icônes avec texte
-settings_right_table_links_display_1=Petites icônes avec texte d'info-bulle
+settings_right_table_links_display_3=Icône à côté du titre
+settings_right_table_links_display_2=Icône au-dessus du titre
+settings_right_table_links_display_1=Icône uniquement
 settings_right_table_animate_icons=Afficher l'animation au survol pour les liens d'icônes de tableau
 settings_right_table_grayscaled_icons=Afficher les liens des icônes de tableau en niveaux de gris sauf si survolé
 theme_xhred_upload_initial_info_dir=Faites glisser et déposez un répertoire ici ou cliquez pour sélectionner
@@ -282,7 +291,8 @@ theme_xhred_filemanager_context_acls=Modifier la liste de contrôle d'accès
 theme_xhred_filemanager_changing_acls=Modification de la liste de contrôle d'accès.
 theme_xhred_filemanager_successful_acls_with_errors=La liste de contrôle d'accès n'a pas été modifiée avec succès pour tous les objets :
 theme_xhred_filemanager_successful_acls=La liste de contrôle d'accès a été modifiée avec succès.
-theme_download_error=Erreur lors du téléchargement du fichier car il se trouve en dehors du répertoire autorisé  : $1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=Aide (F1)
@@ -445,3 +455,7 @@ theme_xhred_global_filter_and_search=Saisissez du texte pour filtrer cette page,
 
 #26.30
 settings_roundish_radius=Rayon des coins arrondis
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

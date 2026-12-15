@@ -1,5 +1,5 @@
 ## Changelog
-#### Version 26.81 (December, 2026)
+#### Version 26.90 (December, 2026)
 * Fix GPG key listing to use the configured Unix user in File Manager module
 
 #### Version 26.80 (November 21, 2026)

@@ -48,6 +48,7 @@ left_statistics=إحصائيات النظام
 
 login_danger=خطر!
 login_message=يجب إدخال اسم مستخدم وكلمة مرور لتسجيل الدخول إلى الخادم
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=إذا كان حسابك يحتوي على بريد إلكتروني للاسترداد، فيمكنك استخدام هذا النموذج لإرسال رابط إعادة تعيين كلمة المرور لنفسك
 reset_message=أنت على وشك إعادة تعيين كلمة المرور للمستخدم <tt>$1</tt> على
 theme_xhred_login_pass=كلمه السر
@@ -432,6 +433,7 @@ theme_xhred_filemanager_new_tab=إضافة علامة تبويب جديدة (Alt
 theme_xhred_datatable_no_search_results=<span class="h5">لم يتم العثور على نتائج</span> <br> جرّب بحثًا مختلفًا
 
 theme_xhred_filemanager_buffer_error=فشل لصق الملفات في المخزن المؤقت - تم رفض الإذن.
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
 
 filemanager_create_object_exists=$3 <tt>$1</tt> موجود بالفعل في <tt>$2</tt>
 filemanager_create_object_denied=لا يمكن إنشاء $3 <tt>$1</tt> في <tt>$2</tt> - تم رفض الإذن: $4.
@@ -676,6 +678,7 @@ theme_xhred_global_reauthenticate=إعادة المصادقة
 
 # 19.04
 settings_sysinfo_real_time_status=تمكين المراقبة في الوقت الحقيقي
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
 theme_xhred_global_redirecting=إعادة توجيه
 
 # 19.05
@@ -963,7 +966,9 @@ theme_xhred_global_decrypt=فك تشفير
 filemanager_archive_password_required=كلمة المرور مطلوبة لفك تشفير الأرشيف
 filemanager_archive_password_wrong=كلمة المرور المقدمة غير صحيحة
 filemanager_archive_file_not_found=الملف غير موجود
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
 filemanager_archive_gpg_private_error=لا يوجد مفتاح سري متاح أو عبارة مرور المفتاح غير صحيحة
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 theme_xhred_filemanager_errors_extraction=حدثت الأخطاء التالية أثناء الاستخراج
 theme_xhred_filemanager_extract_option_delete_afterwards=حذف الأرشيف بعد الاستخراج الناجح
 
@@ -1181,8 +1186,9 @@ theme_xhred_filemanager_context_prop_show_all=عرض كل الخصائص
 # 19.84
 settings_right_table_force_single_column=فرض وضع العمود الواحد
 settings_right_table_links_display=نوع عرض روابط الجدول
-settings_right_table_links_display_2=أيقونات كبيرة مع نص
-settings_right_table_links_display_1=أيقونات صغيرة مع نص تلميح
+settings_right_table_links_display_3=أيقونة بجانب العنوان
+settings_right_table_links_display_2=الأيقونة أعلى العنوان
+settings_right_table_links_display_1=أيقونة فقط
 settings_right_table_animate_icons=إظهار الرسوم المتحركة عند التمرير لروابط أيقونة الجدول
 settings_right_table_grayscaled_icons=إظهار ارتباطات أيقونات الجدول بتدرج الرمادي ما لم يتم تمرير الماوس فوقها
 theme_xhred_upload_initial_info_dir=قم بسحب وإسقاط دليل هنا أو انقر للتحديد
@@ -1296,7 +1302,8 @@ theme_xhred_filemanager_context_acls=تغيير قائمة التحكم في ا�
 theme_xhred_filemanager_changing_acls=تغيير قائمة التحكم في الوصول.
 theme_xhred_filemanager_successful_acls_with_errors=لم يتم تغيير قائمة التحكم في الوصول بنجاح لجميع الكائنات:
 theme_xhred_filemanager_successful_acls=تم تغيير قائمة التحكم في الوصول بنجاح.
-theme_download_error=خطأ في تنزيل الملف لأنه خارج الدليل المسموح به :$1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=تعليمات (F1)
@@ -1458,3 +1465,7 @@ theme_xhred_global_filter_and_search=اكتب لتصفية هذه الصفحة،
 
 #26.30
 settings_roundish_radius=نصف قطر الزاوية المستديرة
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

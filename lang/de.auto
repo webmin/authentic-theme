@@ -1,3 +1,5 @@
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
+
 settings_right_sync2=Ja, immer
 settings_right_sync1=Ja, nur am Navigationsschalter
 settings_right_sync0=Nein, niemals
@@ -11,6 +13,8 @@ settings_roundish_radius_description=Steuert den Radius aller abgerundeten Ecken
 
 theme_xhred_filemanager_new_tab=Neuen Tab hinzufügen (Alt + Leertaste)
 
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
+
 # 18.40
 settings_show_night_mode_link=Schaltfläche „Hell-/Dunkelmodus anzeigen“
 
@@ -19,6 +23,12 @@ theme_tooltip_night_mode=Hell-/Dunkelmodus umschalten
 # 18.49
 theme_xhred_global_auto=Auto
 
+# 19.04
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
+
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
+
 # 19.71
 settings_sysinfo_hidden_panels_user=Dashboard-Panels
 settings_right_hotkey_options=Tastenkombinationen
@@ -26,10 +36,17 @@ settings_right_hotkey_custom_options=Benutzerdefinierte Verknüpfungen
 
 # 19.84
 settings_right_table_force_single_column=Einzelspaltenmodus erzwingen
+settings_right_table_links_display_3=Symbol neben dem Titel
+settings_right_table_links_display_2=Symbol über dem Titel
+settings_right_table_links_display_1=Nur Symbol
 
 # 19.95
 theme_xhred_settings_sysinfo_hidden_panels_user_desc_pc=Wählen Sie die anzuzeigenden Bedienfelder aus. Halten Sie während der Auswahl die Strg-Taste gedrückt
 theme_xhred_settings_sysinfo_hidden_panels_user_desc_mac=Wählen Sie die anzuzeigenden Bedienfelder aus. Halten Sie die <tt>Befehl</tt>-Taste während der Auswahl gedrückt
+
+# 20.20
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkey_print_title=Webmin-Tastaturkürzel mit Authentic Theme
@@ -74,3 +91,7 @@ theme_xhred_global_filter_and_search=Geben Sie einen Suchbegriff ein, um diese S
 
 #26.30
 settings_roundish_radius=Abgerundeter Eckenradius
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

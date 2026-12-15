@@ -1,4 +1,5 @@
 body_cputype1=$5, $8 jádra
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=Pokud máte nastavený e-mail pro obnovení hesla, můžete si pomocí tohoto formuláře zaslat odkaz pro obnovení hesla
 reset_message=Chystáte se resetovat heslo pro uživatele <tt>$1</tt> dne
 login_recover=Žádost o resetování hesla
@@ -294,6 +295,7 @@ theme_xhred_filemanager_new_tab=Přidat novou kartu (Alt + mezerník)
 theme_xhred_datatable_no_search_results=<span class="h5">Nebyly nalezeny žádné výsledky</span> <br> Zkuste jiné hledání
 
 theme_xhred_filemanager_buffer_error=Nepodařilo se vložit soubory do vyrovnávací paměti - oprávnění odepřeno.
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
 
 filemanager_create_object_exists=$3 <tt>$1</tt> již existuje v <tt>$2</tt>
 filemanager_create_object_denied=Nelze vytvořit $3 <tt>$1</tt> v <tt>$2</tt> - povolení odepřeno : $4.
@@ -537,6 +539,7 @@ theme_xhred_global_reauthenticate=Reauthenticate
 
 # 19.04
 settings_sysinfo_real_time_status=Povolit monitorování v reálném čase
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
 theme_xhred_global_redirecting=Přesměrování
 
 # 19.05
@@ -824,7 +827,9 @@ theme_xhred_global_decrypt=Dešifrovat
 filemanager_archive_password_required=K dešifrování archivu je vyžadováno heslo
 filemanager_archive_password_wrong=Zadané heslo je nesprávné
 filemanager_archive_file_not_found=Soubor neexistuje
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
 filemanager_archive_gpg_private_error=Není k dispozici žádný tajný klíč nebo jeho heslo není správné
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 theme_xhred_filemanager_errors_extraction=Při extrahování došlo k následujícím chybám
 theme_xhred_filemanager_extract_option_delete_afterwards=Po úspěšné extrakci smažte archiv
 
@@ -1042,8 +1047,9 @@ theme_xhred_filemanager_context_prop_show_all=Zobrazit všechny vlastnosti
 # 19.84
 settings_right_table_force_single_column=Vynutit režim jednoho sloupce
 settings_right_table_links_display=Typ zobrazení odkazů na tabulky
-settings_right_table_links_display_2=Velké ikony s textem
-settings_right_table_links_display_1=Malé ikony s textem popisku
+settings_right_table_links_display_3=Ikona vedle názvu
+settings_right_table_links_display_2=Ikona nad názvem
+settings_right_table_links_display_1=Pouze ikona
 settings_right_table_animate_icons=Zobrazit odkazy na ikonu tabulky při vznášení
 settings_right_table_grayscaled_icons=Zobrazit odkazy na ikony tabulky ve stupních šedi, pokud nejsou umístěny kurzorem
 theme_xhred_upload_initial_info_dir=Přetáhněte sem adresář nebo jej vyberte kliknutím
@@ -1157,7 +1163,8 @@ theme_xhred_filemanager_context_acls=Změnit seznam řízení přístupu
 theme_xhred_filemanager_changing_acls=Změna seznamu řízení přístupu.
 theme_xhred_filemanager_successful_acls_with_errors=Seznam řízení přístupu nebyl úspěšně změněn pro všechny objekty:
 theme_xhred_filemanager_successful_acls=Seznam řízení přístupu byl úspěšně změněn.
-theme_download_error=Chyba při stahování souboru, protože se nachází mimo povolený adresář : $1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=Nápověda (F1)
@@ -1319,3 +1326,7 @@ theme_xhred_global_filter_and_search=Zadejte text pro filtrování této stránk
 
 #26.30
 settings_roundish_radius=Zaoblený poloměr rohu
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

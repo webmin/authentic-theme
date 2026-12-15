@@ -1,4 +1,5 @@
 body_cputype1=$5, $8 nucli
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=Si el vostre compte té configurada una adreça electrònica de recuperació, podeu utilitzar aquest formulari per enviar-vos un enllaç de restabliment de contrasenya
 reset_message=Esteu a punt de restablir la contrasenya de l'usuari <tt>$1</tt> el
 login_recover=Sol·licita el restabliment de la contrasenya
@@ -54,6 +55,8 @@ theme_xhred_database_objects_selected_delete2=Elimina les taules seleccionades
 
 theme_xhred_filemanager_new_tab=Afegeix una nova pestanya (Alt + Espai)
 
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
+
 filemanager_create_object_exists=$3 <tt>$1</tt> ja existeix a <tt>$2</tt>
 filemanager_create_object_denied=No es pot crear $3 <tt>$1</tt> a <tt>$2</tt> - permís denegat: $4.
 
@@ -85,6 +88,9 @@ theme_update_footer=Si us plau, informeu d'errors al repositori $1. Uneix-te al 
 theme_xhred_global_auto=Automàtic
 
 settings_webmin_default_module=Pàgina predeterminada per a Webmin
+
+# 19.04
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
 
 # 19.09
 theme_git_patch_incompatible_message_desc=Pot ser que hi hagi canvis incompatibles, que podrien impedir que el tema funcioni tal com s'ha dissenyat. No és possible continuar l'operació d'actualització mitjançant la interfície d'usuari.
@@ -351,7 +357,9 @@ theme_xhred_global_decrypt=Desxifrar
 filemanager_archive_password_required=Contrasenya necessària per desxifrar arxiu
 filemanager_archive_password_wrong=La contrasenya proporcionada és incorrecta
 filemanager_archive_file_not_found=El fitxer no existeix
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
 filemanager_archive_gpg_private_error=No hi ha cap clau secreta disponible o la contrasenya de la clau no és correcta
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 theme_xhred_filemanager_errors_extraction=S'han produït els errors següents en extreure's
 theme_xhred_filemanager_extract_option_delete_afterwards=Suprimeix l'arxiu després de l'extracció correcta
 
@@ -569,8 +577,9 @@ theme_xhred_filemanager_context_prop_show_all=Mostra totes les propietats
 # 19.84
 settings_right_table_force_single_column=Força el mode de columna única
 settings_right_table_links_display=Tipus de visualització d'enllaços de taula
-settings_right_table_links_display_2=Icones grans amb text
-settings_right_table_links_display_1=Icones petites amb text d’informació
+settings_right_table_links_display_3=Icona al costat del títol
+settings_right_table_links_display_2=Icona a sobre del títol
+settings_right_table_links_display_1=Només icona
 settings_right_table_animate_icons=Mostra l'animació per sobre dels enllaços d'icones de taula
 settings_right_table_grayscaled_icons=Mostra els enllaços d'icones de taula en escala de grisos tret que es passi el cursor
 theme_xhred_upload_initial_info_dir=Arrossegueu i deixeu anar un directori aquí o feu clic per seleccionar-lo
@@ -684,7 +693,8 @@ theme_xhred_filemanager_context_acls=Canvia la llista de control d'accés
 theme_xhred_filemanager_changing_acls=Canvi de la llista de control d'accés.
 theme_xhred_filemanager_successful_acls_with_errors=La llista de control d'accés no s'ha canviat correctament per a tots els objectes:
 theme_xhred_filemanager_successful_acls=La llista de control d'accés s'ha canviat correctament.
-theme_download_error=S'ha produït un error en baixar el fitxer perquè està fora del directori permès : $1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=Ajuda (F1)
@@ -847,3 +857,7 @@ theme_xhred_global_filter_and_search=Escriu per filtrar aquesta pàgina o prem I
 
 #26.30
 settings_roundish_radius=Radi de cantonada arrodonida
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

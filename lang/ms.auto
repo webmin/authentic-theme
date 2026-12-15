@@ -1,4 +1,5 @@
 body_cputype1=$5, $8 teras
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=Jika akaun anda mempunyai set e-mel pemulihan, anda boleh menggunakan borang ini untuk menghantar pautan tetapan semula kata laluan kepada diri sendiri
 reset_message=Anda akan menetapkan semula kata laluan untuk pengguna <tt>$1</tt> dihidupkan
 login_recover=Minta Tetapan Semula Kata Laluan
@@ -53,6 +54,8 @@ theme_xhred_database_object_selected_delete2=Jatuhkan jadual yang dipilih
 theme_xhred_database_objects_selected_delete2=Gugurkan jadual yang dipilih
 
 theme_xhred_filemanager_new_tab=Tambah tab baharu (Alt + Space)
+
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
 
 filemanager_create_object_exists=$3 <tt>$1</tt> sudah wujud dalam <tt>$2</tt>
 filemanager_create_object_denied=Tidak boleh membuat $3 <tt>$1</tt> dalam <tt>$2</tt> - kebenaran ditolak : $4.
@@ -133,6 +136,7 @@ theme_xhred_global_reauthenticate=Sahkan semula
 
 # 19.04
 settings_sysinfo_real_time_status=Dayakan pemantauan masa nyata
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
 theme_xhred_global_redirecting=Mengarahkan semula
 
 # 19.05
@@ -420,7 +424,9 @@ theme_xhred_global_decrypt=Dekripsi
 filemanager_archive_password_required=Kata laluan diperlukan untuk menyahsulitkan arkib
 filemanager_archive_password_wrong=Kata laluan yang diberikan tidak betul
 filemanager_archive_file_not_found=Fail tidak wujud
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
 filemanager_archive_gpg_private_error=Tidak ada kunci rahsia yang tersedia atau frasa laluan kunci tidak betul
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 theme_xhred_filemanager_errors_extraction=Kesalahan berikut berlaku semasa mengekstrak
 theme_xhred_filemanager_extract_option_delete_afterwards=Padamkan arkib setelah pengekstrakan berjaya
 
@@ -638,8 +644,9 @@ theme_xhred_filemanager_context_prop_show_all=Tunjukkan semua harta tanah
 # 19.84
 settings_right_table_force_single_column=Paksa mod lajur tunggal
 settings_right_table_links_display=Jenis paparan pautan jadual
-settings_right_table_links_display_2=Ikon besar dengan teks
-settings_right_table_links_display_1=Ikon kecil dengan teks petua alat
+settings_right_table_links_display_3=Ikon di sebelah tajuk
+settings_right_table_links_display_2=Ikon di atas tajuk
+settings_right_table_links_display_1=Ikon sahaja
 settings_right_table_animate_icons=Tunjukkan animasi on-hover untuk pautan ikon jadual
 settings_right_table_grayscaled_icons=Tunjukkan pautan ikon jadual dalam skala kelabu kecuali dituding
 theme_xhred_upload_initial_info_dir=Seret dan lepaskan direktori di sini atau klik untuk memilih
@@ -753,7 +760,8 @@ theme_xhred_filemanager_context_acls=Tukar senarai kawalan akses
 theme_xhred_filemanager_changing_acls=Menukar senarai kawalan akses.
 theme_xhred_filemanager_successful_acls_with_errors=Senarai kawalan akses tidak berjaya ditukar untuk semua objek:
 theme_xhred_filemanager_successful_acls=Senarai kawalan akses telah berjaya ditukar.
-theme_download_error=Ralat memuat turun fail kerana ia berada di luar direktori yang dibenarkan  : $1 
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=Bantuan (F1)
@@ -916,3 +924,7 @@ theme_xhred_global_filter_and_search=Taip untuk menapis halaman ini atau tekan E
 
 #26.30
 settings_roundish_radius=Jejari sudut bulat
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

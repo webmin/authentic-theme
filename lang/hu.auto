@@ -48,6 +48,7 @@ left_statistics=Rendszerstatisztika
 
 login_danger=Veszély!
 login_message=A kiszolgálóra való bejelentkezéshez be kell írnia egy felhasználónevet és jelszót
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=Ha a fiókodhoz van beállítva helyreállítási e-mail cím, akkor ezzel az űrlappal küldhetsz magadnak egy jelszó-visszaállító linket
 reset_message=A(z) <tt>$1</tt> felhasználó jelszavát készül visszaállítani a következőn:
 theme_xhred_login_pass=Jelszó
@@ -432,6 +433,7 @@ theme_xhred_filemanager_new_tab=Új lap hozzáadása (Alt + Szóköz)
 theme_xhred_datatable_no_search_results=<span class="h5">Nincs találat</span> <br> Próbálja ki egy másik keresést
 
 theme_xhred_filemanager_buffer_error=A fájlok beillesztése a pufferbe nem sikerült - az engedély megtagadva.
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
 
 filemanager_create_object_exists=$3 <tt>$1</tt> már létezik a <tt>$2</tt> ben
 filemanager_create_object_denied=Nem hozható létre $3 <tt>$1</tt> a <tt>$2</tt> -ben - engedély megtagadva: $4.
@@ -676,6 +678,7 @@ theme_xhred_global_reauthenticate=újrahitelesíteni
 
 # 19.04
 settings_sysinfo_real_time_status=Valós idejű figyelés engedélyezése
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
 theme_xhred_global_redirecting=Az átirányítás
 
 # 19.05
@@ -963,7 +966,9 @@ theme_xhred_global_decrypt=dekódolása
 filemanager_archive_password_required=Az archívum visszafejtéséhez szükséges jelszó
 filemanager_archive_password_wrong=Ha a jelszó helytelen
 filemanager_archive_file_not_found=A fájl nem létezik
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
 filemanager_archive_gpg_private_error=Nincs elérhető titkos kulcs, vagy a kulcs jelszava helytelen
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 theme_xhred_filemanager_errors_extraction=A kibontás során a következő hibák fordultak elő
 theme_xhred_filemanager_extract_option_delete_afterwards=Az archívum törlése a sikeres kivonás után
 
@@ -1181,8 +1186,9 @@ theme_xhred_filemanager_context_prop_show_all=Minden tulajdonság megjelenítés
 # 19.84
 settings_right_table_force_single_column=Egyoszlopos mód kényszerítése
 settings_right_table_links_display=A táblázat linkjeinek megjelenítési típusa
-settings_right_table_links_display_2=Nagy ikonok szöveggel
-settings_right_table_links_display_1=Kis ikonok tooltip szöveggel
+settings_right_table_links_display_3=Ikon a cím mellett
+settings_right_table_links_display_2=Ikon a cím felett
+settings_right_table_links_display_1=Csak ikon
 settings_right_table_animate_icons=A táblázat ikonjainak linkjein mutató animáció megjelenítése
 settings_right_table_grayscaled_icons=A táblázat ikon linkjeinek megjelenítése szürkeárnyalatos, ha nem mozgatja
 theme_xhred_upload_initial_info_dir=Húzzon ide egy könyvtárat, vagy kattintson a kiválasztáshoz
@@ -1296,7 +1302,8 @@ theme_xhred_filemanager_context_acls=A hozzáférés-vezérlési lista módosít
 theme_xhred_filemanager_changing_acls=A hozzáférés-vezérlési lista módosítása.
 theme_xhred_filemanager_successful_acls_with_errors=A hozzáférés-vezérlési lista módosítása nem sikerült minden objektumnál:
 theme_xhred_filemanager_successful_acls=A hozzáférés-vezérlési lista sikeresen módosult.
-theme_download_error=Hiba történt a fájl letöltése során, mert kívül esik az engedélyezett könyvtáron : $1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=Súgó (F1)
@@ -1458,3 +1465,7 @@ theme_xhred_global_filter_and_search=Írjon be egy billentyűt az oldal szűrés
 
 #26.30
 settings_roundish_radius=Lekerekített sarokrádiusz
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

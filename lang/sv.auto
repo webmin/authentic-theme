@@ -1,4 +1,5 @@
 body_cputype1=$5, $8 kärna
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=Om ditt konto har en återställningsadress kan du använda det här formuläret för att skicka en länk till lösenordsåterställning till dig själv
 reset_message=Du håller på att återställa lösenordet för användaren <tt>$1</tt> den
 login_recover=Begär återställning av lösenord
@@ -53,6 +54,8 @@ theme_xhred_database_objects_selected_delete2=Släpp valda tabeller
 
 theme_xhred_filemanager_new_tab=Lägg till ny flik (Alt + mellanslag)
 
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
+
 filemanager_create_object_exists=$3 <tt>$1</tt> finns redan i <tt>$2</tt>
 filemanager_create_object_denied=Kan inte skapa $3 <tt>$1</tt> i <tt>$2</tt> - permission nekad: $4.
 
@@ -79,6 +82,9 @@ theme_tooltip_night_mode=Växla mellan ljus/mörkt läge
 # 18.49
 theme_xhred_global_auto=Bil
 
+# 19.04
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
+
 settings_right_bgs_title=Temabakgrund för inloggningssida kan ställas in här.
 
 settings_hotkey_navigation=Växla tillstånd för navigeringsmeny
@@ -87,6 +93,9 @@ settings_hotkey_slider=Växla sidoreglagets tillstånd
 
 # 19.32
 settings_leftmenu_custom_links_description=Det är möjligt att få anpassade, extra länkar injicerade i navigeringsmenyn. <br><br> Nycklarna <em>titel</em>, <em>länk</em> och <em>ikon</em> krävs; valfritt kan du definiera i vilket inloggningsläge en länk ska visas, genom att ange <em>nivå</em> nyckel, med värden, i kommaseparerad lista, innehållande: <br><br> <em>0</em > - administratörsinloggning; <br><em>1</em> - återförsäljarinloggning;<br><em>2</em> - inloggning till serverägare;<br><em>3</em> - användarinloggning;<br><em>4</em>- inloggning för systemägare.<br><br> Det kräver att du skickar ett giltigt JSON-objekt som en sträng, som i exemplet nedan.<hr><pre data-json>{"extra":[{"title": "Google Mail", "link": "https://gmail.com/", "icon": "google", "level": "0,1,2,3,4"}, {"title": "BIND DNS Server", "link": "/bind8", "icon": "server"}, {"title": "Usermin", "link": "/", "icon": "envelope", "port": "20000", "target": "_blank"}]}</pre>
+
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 
 # 19.61
 settings_hotkey_shell2=Öppna kommandoskalet
@@ -99,6 +108,9 @@ settings_right_hotkey_custom_options=Genvägar för anpassade länkar
 
 # 19.84
 settings_right_table_force_single_column=Tvinga fram läge för en enda kolumn
+settings_right_table_links_display_3=Ikon bredvid titeln
+settings_right_table_links_display_2=Ikon ovanför titeln
+settings_right_table_links_display_1=Endast ikon
 
 # 19.85
 theme_xhred_sysinfo_vmforum=Virtualmin Community
@@ -109,6 +121,10 @@ settings_hotkey_toggle_hold_modifier=Håll ned modifieringsknappen
 # 19.95
 theme_xhred_settings_sysinfo_hidden_panels_user_desc_pc=Markera paneler som ska visas. Håll <tt>Ctrl</tt>-tangenten nedtryckt under valet
 theme_xhred_settings_sysinfo_hidden_panels_user_desc_mac=Markera paneler som ska visas. Håll <tt>Kommando</tt>-tangenten nedtryckt under valet
+
+# 20.20
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=Hjälp (F1)
@@ -271,3 +287,7 @@ theme_xhred_global_filter_and_search=Skriv för att filtrera den här sidan elle
 
 #26.30
 settings_roundish_radius=Rundad hörnradie
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

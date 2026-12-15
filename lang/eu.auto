@@ -48,6 +48,7 @@ left_statistics=Sistemaren estatistikak
 
 login_danger=Danger!
 login_message=Erabiltzaile izena eta pasahitza sartu behar dituzu zerbitzarira sartzeko
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=Zure kontuak berreskuratzeko helbide elektroniko bat badu ezarrita, formulario hau erabil dezakezu pasahitza berrezartzeko esteka bat bidaltzeko
 reset_message=<tt>$1</tt> erabiltzailearen pasahitza berrezartzear zaude
 theme_xhred_login_pass=Pasahitza
@@ -432,6 +433,7 @@ theme_xhred_filemanager_new_tab=Gehitu fitxa berria (Alt + Espazioa)
 theme_xhred_datatable_no_search_results=<span class="h5">Ez da emaitzarik aurkitu</span> <br> Saiatu beste bilaketa bat
 
 theme_xhred_filemanager_buffer_error=Ezin izan da fitxategiak bufferrean itsatsi. Baimena ukatu da.
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
 
 filemanager_create_object_exists=$3 <tt>$1</tt> dagoeneko existitzen da <tt>$2</tt>
 filemanager_create_object_denied=Ezin da $3 <tt>$1</tt> sortu <tt>$2</tt> -n - baimena ukatua: $4.
@@ -676,6 +678,7 @@ theme_xhred_global_reauthenticate=autentifikatzeko
 
 # 19.04
 settings_sysinfo_real_time_status=Gaitu denbora errealeko jarraipena
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
 theme_xhred_global_redirecting=Ber bideratu
 
 # 19.05
@@ -963,7 +966,9 @@ theme_xhred_global_decrypt=Argitu
 filemanager_archive_password_required=Pasahitza artxiboa deszifratzeko beharrezkoa da
 filemanager_archive_password_wrong=Pasahitza okerra da
 filemanager_archive_file_not_found=Fitxategia ez da existitzen
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
 filemanager_archive_gpg_private_error=Ez dago gako sekreturik eskuragarri edo gakoaren pasahitza okerra da
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 theme_xhred_filemanager_errors_extraction=Hurrengo akatsak ateratzean
 theme_xhred_filemanager_extract_option_delete_afterwards=Ezabatu artxiboa arrakastaz atera ondoren
 
@@ -1181,8 +1186,9 @@ theme_xhred_filemanager_context_prop_show_all=Erakutsi propietate guztiak
 # 19.84
 settings_right_table_force_single_column=Behartu zutabe bakarreko modua
 settings_right_table_links_display=Taulako estekak bistaratzeko mota
-settings_right_table_links_display_2=Testuarekin ikono handiak
-settings_right_table_links_display_1=Aholku testua duten ikono txikiak
+settings_right_table_links_display_3=Izenburuaren ondoko ikonoa
+settings_right_table_links_display_2=Izenburuaren gaineko ikonoa
+settings_right_table_links_display_1=Ikonoa bakarrik
 settings_right_table_animate_icons=Erakutsi pasatzean animazioa taulako ikonoen esteketarako
 settings_right_table_grayscaled_icons=Erakutsi taulako ikonoen estekak grisen eskalan, kokatu ezean
 theme_xhred_upload_initial_info_dir=Arrastatu eta jaregin direktorio bat hemen edo egin klik hautatzeko
@@ -1296,7 +1302,8 @@ theme_xhred_filemanager_context_acls=Aldatu sarbide-kontrolen zerrenda
 theme_xhred_filemanager_changing_acls=Sarbide-kontrolen zerrenda aldatzea.
 theme_xhred_filemanager_successful_acls_with_errors=Sarbide-kontrolaren zerrenda ez da behar bezala aldatu objektu guztientzat:
 theme_xhred_filemanager_successful_acls=Sarbide-kontrolen zerrenda behar bezala aldatu da.
-theme_download_error=Errore bat gertatu da fitxategia deskargatzean baimendutako direktoriotik kanpo dagoelako : $1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=Laguntza (F1)
@@ -1458,3 +1465,7 @@ theme_xhred_global_filter_and_search=Idatzi orrialde hau iragazteko edo sakatu S
 
 #26.30
 settings_roundish_radius=Izkin biribilduen erradioa
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

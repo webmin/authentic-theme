@@ -48,6 +48,7 @@ left_statistics=Sistem İstatistikleri
 
 login_danger=Tehlike!
 login_message=Sunucuda oturum açmak için bir kullanıcı adı ve şifre girmelisiniz
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=Hesabınızda bir kurtarma e-postası ayarlanmışsa, kendinize bir parola sıfırlama bağlantısı göndermek için bu formu kullanabilirsiniz
 reset_message=<tt>$1</tt> kullanıcısı için parolayı sıfırlamak üzeresiniz
 theme_xhred_login_pass=Parola
@@ -432,6 +433,7 @@ theme_xhred_filemanager_new_tab=Yeni sekme ekle (Alt + Boşluk)
 theme_xhred_datatable_no_search_results=<span class="h5">Sonuç bulunamadı</span> <br> Farklı bir arama deneyin
 
 theme_xhred_filemanager_buffer_error=Ara belleğe dosyalar yapıştırılamadı - izin reddedildi.
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
 
 filemanager_create_object_exists=$3 <tt>$1</tt> zaten <tt>$2</tt> mevcut
 filemanager_create_object_denied=$3 <tt>$1</tt> içinde <tt>$2</tt> oluşturulamıyor - izin reddedildi : $4.
@@ -676,6 +678,7 @@ theme_xhred_global_reauthenticate=reauthenticate
 
 # 19.04
 settings_sysinfo_real_time_status=Gerçek zamanlı izlemeyi etkinleştir
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
 theme_xhred_global_redirecting=yönlendirme
 
 # 19.05
@@ -963,7 +966,9 @@ theme_xhred_global_decrypt=azalmak
 filemanager_archive_password_required=Arşivin şifresini çözmek için şifre gerekir
 filemanager_archive_password_wrong=Girilen şifre yanlış
 filemanager_archive_file_not_found=Dosya mevcut değil
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
 filemanager_archive_gpg_private_error=Gizli anahtar yok veya anahtarın parolası yanlış
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 theme_xhred_filemanager_errors_extraction=Ayıklanırken aşağıdaki hatalar oluştu
 theme_xhred_filemanager_extract_option_delete_afterwards=Başarılı bir çıkartma işleminden sonra arşivi sil
 
@@ -1181,8 +1186,9 @@ theme_xhred_filemanager_context_prop_show_all=Tüm özellikleri göster
 # 19.84
 settings_right_table_force_single_column=Tek sütun modunu zorla
 settings_right_table_links_display=Tablo bağlantıları görüntüleme türü
-settings_right_table_links_display_2=Metin içeren büyük simgeler
-settings_right_table_links_display_1=Araç ipucu metni içeren küçük simgeler
+settings_right_table_links_display_3=Başlığın yanındaki simge
+settings_right_table_links_display_2=Başlığın üstündeki simge
+settings_right_table_links_display_1=Yalnızca simge
 settings_right_table_animate_icons=Tablo simgesi bağlantıları için fareyle üzerine gelindiğinde animasyonu göster
 settings_right_table_grayscaled_icons=Üzerine gelinmediği sürece tablo simgesi bağlantılarını gri tonlamalı olarak göster
 theme_xhred_upload_initial_info_dir=Bir dizini buraya sürükleyip bırakın veya seçmek için tıklayın
@@ -1296,7 +1302,8 @@ theme_xhred_filemanager_context_acls=Erişim kontrol listesini değiştir
 theme_xhred_filemanager_changing_acls=Erişim kontrol listesi değiştiriliyor.
 theme_xhred_filemanager_successful_acls_with_errors=Erişim kontrol listesi tüm nesneler için başarıyla değiştirilmedi:
 theme_xhred_filemanager_successful_acls=Erişim kontrol listesi başarıyla değiştirildi.
-theme_download_error=İzin verilen dizinin dışında olduğu için dosya indirilirken hata oluştu  : $1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=Yardım (F1)
@@ -1458,3 +1465,7 @@ theme_xhred_global_filter_and_search=Bu sayfayı filtrelemek için yazın veya t
 
 #26.30
 settings_roundish_radius=Yuvarlak köşe yarıçapı
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

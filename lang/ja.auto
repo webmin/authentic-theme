@@ -1,4 +1,5 @@
 body_cputype1=$5、$8コア
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=アカウントに再設定用のメールアドレスが設定されている場合は、このフォームを使用してパスワードリセットリンクを自分に送信できます。
 reset_message=ユーザー <tt>$1</tt> のパスワードをリセットしようとしています
 theme_xhred_login_pass=パスワード
@@ -59,6 +60,8 @@ theme_xhred_filemanager_unbookmark_success=ディレクトリ<tt>%value</tt>ブ�
 theme_xhred_database_object_selected_delete2=選択したテーブルを削除
 theme_xhred_database_objects_selected_delete2=選択したテーブルを削除
 
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
+
 filemanager_create_object_exists=$3 <tt>$1</tt> <tt>$2</tt>に既に存在します
 filemanager_create_object_denied=<tt>$2</tt>に$3 <tt>$1</tt>を作成できません - 権限が拒否されました: $4 。
 
@@ -91,6 +94,9 @@ theme_xhred_global_auto=オート
 
 settings_webmin_default_module=Webminのデフォルトページ
 
+# 19.04
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
+
 # 19.09
 theme_git_patch_incompatible_message_desc=互換性のない変更がある可能性があり、テーマが設計どおりに機能しなくなる可能性があります。 UIを使用してアップグレード操作を続行することはできません。
 
@@ -111,6 +117,8 @@ settings_hotkey_slider=サイドスライダーの状態を切り替え
 settings_leftmenu_custom_links_description=ナビゲーション メニューにカスタムの追加リンクを挿入することができます。<br><br> キー <em>title</em>、<em>link</em>、および <em>icon</em> は必須です。オプションで、<em>level</em> キーと、コンマ区切りのリストで次の値を指定して、どのログイン モードでリンクを表示するかを定義できます。<br><br> <em>0</em> - 管理者ログイン。 <br><em>1</em> - 再販業者ログイン。<br><em>2</em> - サーバー所有者ログイン。<br><em>3</em> - ユーザーログイン。<br><em>4</em> - システム所有者ログイン。<br><br> 以下の例のように、有効な JSON オブジェクトを文字列として渡す必要があります。<hr><pre data-json>{"extra":[{"title": "Google Mail", "link": "https://gmail.com/", "icon": "google", "level": "0,1,2,3,4"}, {"title": "BIND DNS Server", "link": "/bind8", "icon": "server"}, {"title": "Usermin", "link": "/", "icon": "envelope", "port": "20000", "target": "_blank"}]}</pre>
 
 theme_xhred_filemanager_mass_selected_for_delete=%1 ディレクトリ内のすべてのアイテム
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 
 # 19.47
 theme_xhred_textarea_to_clipboard=選択したテキストエリアのコンテンツがクリップボードに正常にコピーされました
@@ -203,8 +211,9 @@ theme_xhred_filemanager_context_prop_show_all=すべてのプロパティを表�
 # 19.84
 settings_right_table_force_single_column=単一列モードを強制する
 settings_right_table_links_display=テーブルリンク表示タイプ
-settings_right_table_links_display_2=テキスト付きの大きなアイコン
-settings_right_table_links_display_1=ツールチップテキスト付きの小さなアイコン
+settings_right_table_links_display_3=タイトル横のアイコン
+settings_right_table_links_display_2=タイトル上のアイコン
+settings_right_table_links_display_1=アイコンのみ
 settings_right_table_animate_icons=テーブルアイコンリンクのホバーアニメーションを表示する
 settings_right_table_grayscaled_icons=カーソルを合わせない限り、テーブルアイコンのリンクをグレースケールで表示します
 theme_xhred_upload_initial_info_dir=ここにディレクトリをドラッグアンドドロップするか、クリックして選択します
@@ -318,7 +327,8 @@ theme_xhred_filemanager_context_acls=アクセス制御リストの変更
 theme_xhred_filemanager_changing_acls=アクセス制御リストの変更。
 theme_xhred_filemanager_successful_acls_with_errors=すべてのオブジェクトのアクセス制御リストが正常に変更されていません:
 theme_xhred_filemanager_successful_acls=アクセス制御リストが正常に変更されました。
-theme_download_error=許可されたディレクトリの外にあるため、ファイルのダウンロード中にエラーが発生しました : $1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=ヘルプ (F1)
@@ -481,3 +491,7 @@ theme_xhred_global_filter_and_search=このページを絞り込むには入力�
 
 #26.30
 settings_roundish_radius=角の丸み半径
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

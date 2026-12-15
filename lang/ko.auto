@@ -48,6 +48,7 @@ left_statistics=시스템 통계
 
 login_danger=위험!
 login_message=서버에 로그인하려면 사용자 이름과 비밀번호를 입력해야합니다
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=계정에 복구 이메일이 설정되어 있는 경우 이 양식을 사용하여 비밀번호 재설정 링크를 자신에게 보낼 수 있습니다
 reset_message=사용자 <tt>$1</tt>의 비밀번호를 재설정하려고 합니다
 theme_xhred_login_pass=암호
@@ -432,6 +433,7 @@ theme_xhred_filemanager_new_tab=새 탭 추가 (Ctrl + Space)
 theme_xhred_datatable_no_search_results=<span class="h5">결과가 없습니다</span> <br> 다른 검색을 시도하십시오
 
 theme_xhred_filemanager_buffer_error=파일을 버퍼에 붙여 넣지 못했습니다. 권한이 거부되었습니다.
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
 
 filemanager_create_object_exists=$3 <tt>$1</tt> <tt>$2</tt> 에 이미 존재합니다
 filemanager_create_object_denied=<tt>$2</tt> 에서 $3 <tt>$1</tt> 생성할 수 없습니다. 권한이 거부되었습니다: $4.
@@ -676,6 +678,7 @@ theme_xhred_global_reauthenticate=재 인증
 
 # 19.04
 settings_sysinfo_real_time_status=실시간 모니터링 활성화
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
 theme_xhred_global_redirecting=리디렉션
 
 # 19.05
@@ -963,7 +966,9 @@ theme_xhred_global_decrypt=해독
 filemanager_archive_password_required=아카이브를 해독하는 데 필요한 비밀번호
 filemanager_archive_password_wrong=제공된 비밀번호가 올바르지 않습니다
 filemanager_archive_file_not_found=파일이 존재하지 않습니다
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
 filemanager_archive_gpg_private_error=사용 가능한 비밀 키가 없거나 키 암호가 올바르지 않습니다
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 theme_xhred_filemanager_errors_extraction=추출하는 동안 다음 오류가 발생했습니다
 theme_xhred_filemanager_extract_option_delete_afterwards=추출 성공 후 아카이브 삭제
 
@@ -1181,8 +1186,9 @@ theme_xhred_filemanager_context_prop_show_all=모든 속성보기
 # 19.84
 settings_right_table_force_single_column=단일 열 모드 강제 적용
 settings_right_table_links_display=테이블 링크 표시 유형
-settings_right_table_links_display_2=텍스트가 있는 큰 아이콘
-settings_right_table_links_display_1=툴팁 텍스트가 있는 작은 아이콘
+settings_right_table_links_display_3=제목 옆의 아이콘
+settings_right_table_links_display_2=제목 위의 아이콘
+settings_right_table_links_display_1=아이콘 전용
 settings_right_table_animate_icons=테이블 아이콘 링크에 대한 애니메이션 표시
 settings_right_table_grayscaled_icons=마우스를 가져가지 않는 한 테이블 아이콘 링크를 회색조로 표시
 theme_xhred_upload_initial_info_dir=여기에 디렉토리를 끌어다 놓거나 클릭하여 선택하십시오
@@ -1296,7 +1302,8 @@ theme_xhred_filemanager_context_acls=액세스 제어 목록 변경
 theme_xhred_filemanager_changing_acls=액세스 제어 목록 변경.
 theme_xhred_filemanager_successful_acls_with_errors=모든 개체에 대해 액세스 제어 목록이 성공적으로 변경되지 않았습니다
 theme_xhred_filemanager_successful_acls=액세스 제어 목록이 성공적으로 변경되었습니다.
-theme_download_error=파일이 허용된 디렉터리 외부에 있기 때문에 파일을 다운로드하는 중 오류 발생 : $1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=도움말(F1)
@@ -1458,3 +1465,7 @@ theme_xhred_global_filter_and_search=페이지를 필터링하려면 입력하�
 
 #26.30
 settings_roundish_radius=둥근 모서리 반지름
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

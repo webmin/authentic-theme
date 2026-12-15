@@ -1158,8 +1158,6 @@ theme_xhred_filemanager_context_prop_show_all=Pokaż wszystkie właściwości
 
 # 19.84
 settings_right_table_links_display=Typ wyświetlania linków w tabeli
-settings_right_table_links_display_2=Duże ikony z tekstem
-settings_right_table_links_display_1=Małe ikony z tekstem w podpowiedzi
 settings_right_table_animate_icons=Pokaż animację ikony przy najechaniu w tabeli
 settings_right_table_grayscaled_icons=Pokaż ikony w tabeli w odcieniach szarości, chyba że najedziesz kursorem
 theme_xhred_upload_initial_info_dir=Przeciągnij i upuść katalog tutaj lub kliknij, aby wybrać
@@ -1271,7 +1269,6 @@ theme_xhred_filemanager_context_acls=Zmień listę kontroli dostępu
 theme_xhred_filemanager_changing_acls=Zmiana listy kontroli dostępu.
 theme_xhred_filemanager_successful_acls_with_errors=Lista kontroli dostępu nie została pomyślnie zmieniona dla wszystkich obiektów:
 theme_xhred_filemanager_successful_acls=Lista kontroli dostępu została pomyślnie zmieniona.
-theme_download_error=Błąd podczas pobierania pliku, ponieważ znajduje się on poza dozwolonym katalogiem: $1
 
 # 20.30
 theme_xhred_hotkeys_help=Pomoc (F1)

@@ -1,4 +1,5 @@
 body_cputype1=$5, $8 kern
+login_notsecure_http_desc=This connection is not encrypted and could let a man-in-the-middle attack intercept your password or session cookie. HTTPS is not enabled in Webmin; enable it unless you are on a trusted local network or behind a secure reverse proxy.
 lost_message=Als er voor uw account een herstel-e-mailadres is ingesteld, kunt u dit formulier gebruiken om uzelf een link te sturen om uw wachtwoord opnieuw in te stellen
 reset_message=U staat op het punt het wachtwoord voor gebruiker <tt>$1</tt> opnieuw in te stellen op
 login_recover=Wachtwoord opnieuw instellen aanvragen
@@ -323,6 +324,7 @@ theme_xhred_filemanager_new_tab=Nieuw tabblad toevoegen (Alt + spatie)
 theme_xhred_datatable_no_search_results=<span class="h5">Geen resultaten gevonden</span> <br> Probeer een andere zoekopdracht
 
 theme_xhred_filemanager_buffer_error=Kan bestanden niet in de buffer plakken - toestemming geweigerd.
+theme_xhred_filemanager_no_unix_user=No Unix user is configured to access this path.
 
 filemanager_create_object_exists=$3 <tt>$1</tt> bestaat al in <tt>$2</tt>
 filemanager_create_object_denied=Kan $3 <tt>$1</tt> niet maken in <tt>$2</tt> - toestemming geweigerd: $4.
@@ -566,6 +568,7 @@ theme_xhred_global_reauthenticate=Opnieuw verifiëren
 
 # 19.04
 settings_sysinfo_real_time_status=Schakel realtime monitoring in
+settings_sysinfo_real_time_status_description=Real-time monitoring updates dashboard values and, when history storage is enabled, saves samples for Stats History graphs. Use Shift + scroll to zoom graphs, drag or horizontal scroll to pan while zoomed, and double-click to reset. Longer history periods keep more samples, increasing the stats history file size and the initial graph load time, especially on slower networks or low-powered systems. Use a shorter period, or enable monitoring without storage, if you only need current live values.
 theme_xhred_global_redirecting=Omleiden
 
 # 19.05
@@ -853,7 +856,9 @@ theme_xhred_global_decrypt=Ontsleutelen
 filemanager_archive_password_required=Wachtwoord vereist om archief te decoderen
 filemanager_archive_password_wrong=Opgegeven wachtwoord is onjuist
 filemanager_archive_file_not_found=Bestand bestaat niet
+filemanager_archive_extract_failed=Failed to extract <tt>$1</tt>: $2
 filemanager_archive_gpg_private_error=Geen geheime sleutel beschikbaar of de wachtwoordzin van de sleutel is onjuist
+filemanager_trash_symlink=The trash or a directory in it is a symbolic link
 theme_xhred_filemanager_errors_extraction=De volgende fouten zijn opgetreden tijdens het uitpakken
 theme_xhred_filemanager_extract_option_delete_afterwards=Archief verwijderen na succesvolle extractie
 
@@ -1071,8 +1076,9 @@ theme_xhred_filemanager_context_prop_show_all=Toon alle eigendommen
 # 19.84
 settings_right_table_force_single_column=Forceer de modus voor één kolom
 settings_right_table_links_display=Weergavetype tabelkoppelingen
-settings_right_table_links_display_2=Grote pictogrammen met tekst
-settings_right_table_links_display_1=Kleine pictogrammen met knopinfotekst
+settings_right_table_links_display_3=Pictogram naast de titel
+settings_right_table_links_display_2=Pictogram boven de titel
+settings_right_table_links_display_1=Alleen pictogram
 settings_right_table_animate_icons=On-hover-animatie weergeven voor koppelingen naar tabelpictogrammen
 settings_right_table_grayscaled_icons=Toon tabelpictogramkoppelingen in grijstinten, tenzij de muisaanwijzer erop staat
 theme_xhred_upload_initial_info_dir=Sleep een map hierheen of klik om te selecteren
@@ -1186,7 +1192,8 @@ theme_xhred_filemanager_context_acls=Toegangscontrolelijst wijzigen
 theme_xhred_filemanager_changing_acls=Toegangscontrolelijst wijzigen.
 theme_xhred_filemanager_successful_acls_with_errors=Toegangscontrolelijst is niet succesvol gewijzigd voor alle objecten:
 theme_xhred_filemanager_successful_acls=De toegangscontrolelijst is met succes gewijzigd.
-theme_download_error=Fout bij het downloaden van het bestand omdat het zich buiten de toegestane map bevindt : $1
+theme_download_error_create=Error creating the archive for download : $1
+theme_download_error_missing=Error downloading the archive because it was not created or no longer exists : $1
 
 # 20.30
 theme_xhred_hotkeys_help=Hulp (F1)
@@ -1348,3 +1355,7 @@ theme_xhred_global_filter_and_search=Typ om deze pagina te filteren, of druk op 
 
 #26.30
 settings_roundish_radius=Afgeronde hoekradius
+
+#26.70
+filemanager_acls_invalid_action=Invalid or missing ACL action
+filemanager_acls_invalid_manual=Invalid manual ACL parameters. Only ACL entries such as <tt>u:user:rwx</tt> and the <tt>-m</tt>, <tt>-x</tt>, <tt>-b</tt>, <tt>-k</tt> and <tt>-R</tt> options are accepted.

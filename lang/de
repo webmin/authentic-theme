@@ -1166,8 +1166,6 @@ theme_xhred_filemanager_context_prop_show_all=Alle Eigenschaften anzeigen
 
 # 19.84
 settings_right_table_links_display=Anzeigeart der Tabellenlinks
-settings_right_table_links_display_2=Große Symbole mit Text
-settings_right_table_links_display_1=Kleine Symbole mit Tooltip-Text
 settings_right_table_animate_icons=Animation bei Hover über Tabellensymbole anzeigen
 settings_right_table_grayscaled_icons=Tabellensymbole in Graustufen anzeigen, außer bei Hover
 theme_xhred_upload_initial_info_dir=Verzeichnis hierher ziehen oder klicken zum Auswählen
@@ -1279,7 +1277,6 @@ theme_xhred_filemanager_context_acls=Zugriffssteuerungsliste ändern
 theme_xhred_filemanager_changing_acls=Zugriffssteuerungsliste wird geändert
 theme_xhred_filemanager_successful_acls_with_errors=Zugriffssteuerungsliste konnte nicht für alle Objekte geändert werden:
 theme_xhred_filemanager_successful_acls=Zugriffssteuerungsliste wurde erfolgreich geändert
-theme_download_error=Fehler beim Herunterladen der Datei, da sie sich außerhalb des erlaubten Verzeichnisses befindet: $1
 
 # 20.30
 theme_xhred_hotkeys_help=Hilfe (F1)
