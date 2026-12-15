@@ -1092,7 +1092,7 @@ sub get_button_style
     # Webmin's shared ones, then a key that has a style, then the first by name.
     my $shared_text = shared_text_full();
     my @keys = sort grep {$module_text{$_} eq $label} keys %module_text;
-    my @own  = grep {!exists($shared_text->{$_})} @keys;
+    my @own  = grep {!exists($shared_text->{$_}) || $shared_text->{$_} ne $label} @keys;
     @keys = @own if (@own);
     my ($keys) = grep {(get_button_key_style($_))[3]} @keys;
     $keys //= $keys[0];
