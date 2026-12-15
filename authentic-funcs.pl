@@ -9,6 +9,7 @@ use Fcntl qw(:flock O_RDWR O_CREAT);
 our (%in,
      %text,
      %module_text_full,
+     %shared_text_full,
      %theme_text,
      %theme_config,
      %gconfig,
@@ -662,6 +663,16 @@ sub module_text_full
         %module_text_full = load_language(get_module_name());
     }
     return %module_text_full;
+}
+
+# shared_text_full() returns a reference to Webmin's own texts, without those
+# of the current module.
+sub shared_text_full
+{
+    if (!%shared_text_full) {
+        %shared_text_full = load_language("");
+    }
+    return \%shared_text_full;
 }
 
 sub strip_html

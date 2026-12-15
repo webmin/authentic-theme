@@ -1087,13 +1087,30 @@ sub get_button_style
     my $label = quote_escape(@_);
 
     my %module_text = module_text_full();
-    my ($keys) = grep {$module_text{$_} eq $label} keys %module_text;
+    # Several keys can share a label, and hash order changes on every page
+    # refresh. Pick the same key each time: the module's own keys come before
+    # Webmin's shared ones, then a key that has a style, then the first by name.
+    my $shared_text = shared_text_full();
+    my @keys = sort grep {$module_text{$_} eq $label} keys %module_text;
+    my @own  = grep {!exists($shared_text->{$_})} @keys;
+    @keys = @own if (@own);
+    my ($keys) = grep {(get_button_key_style($_))[3]} @keys;
+    $keys //= $keys[0];
     if (!$keys) {
         my %text_replaced = &text();
         $keys = $text_replaced{$label};
     }
+    return (get_button_key_style($keys))[0 .. 2];
+}
+
+# get_button_key_style(key) returns the key, the button color, the icon markup
+# and whether any style rule matched the key.
+sub get_button_key_style
+{
+    my ($keys) = @_;
     my $icon;
-    my $class = "default";
+    my $class  = "default";
+    my $styled = 1;
 
     if (string_contains($keys, 'mail_fchange')) {
         $class = "default";
@@ -1771,13 +1788,15 @@ sub get_button_style
     } elsif (string_contains($keys, "listrules")) {
         $icon  = " fa2 fa2-fire";
         $class = "info ";
+    } else {
+        $styled = 0;
     }
 
     if ($icon) {
         $icon = "<i class=\"fa fa-fw fa-$icon\"></i>";
     }
 
-    return ($keys, $class, $icon);
+    return ($keys, $class, $icon, $styled);
 }
 
 # Special combined buttons labels depending on the currently selected tab
