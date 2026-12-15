@@ -490,7 +490,7 @@ sub theme_generate_icon
                 # edge of the tile, named by their own text
                 $after =~ s{<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>(.*?)</a>}{
                     my ($aattrs, $label) = ($1, $2);
-                    my $icon = $aattrs =~ /href=["']?[^"'>\s]*\blogout/i ? 'fa-sign-out text-danger' :
+                    my $icon = $aattrs =~ /href=["']?[^"'>\s]*\blogout/i ? 'fa-sign-out' :
                                $aattrs =~ /href=["']?[^"'>\s]*\bedit/i   ? 'fa-tune' : undef;
                     if ($icon) {
                         $label =~ s/<[^>]*>//g;
