@@ -490,8 +490,18 @@ sub theme_generate_icon
                 # edge of the tile, named by their own text
                 $after =~ s{<a\b((?:[^>"']|"[^"]*"|'[^']*')*)>(.*?)</a>}{
                     my ($aattrs, $label) = ($1, $2);
-                    my $icon = $aattrs =~ /href=["']?[^"'>\s]*\blogout/i ? 'fa-sign-out' :
-                               $aattrs =~ /href=["']?[^"'>\s]*\bedit/i   ? 'fa-tune' : undef;
+
+                    # Only the page that the link's own address opens decides
+                    # this, not its query or anything in its other attributes
+                    my $path = '';
+                    while ($aattrs =~ /\s+([^\s=]+)(?:\s*=\s*("[^"]*"|'[^']*'|\S+))?/g) {
+                        next if (lc($1) ne 'href');
+                        $path = $2;
+                        $path =~ s/^["']|["']$//g;
+                        $path =~ s/[?#].*//s;
+                    }
+                    my $icon = $path =~ m{(?:^|/)logout\.cgi$}    ? 'fa-sign-out' :
+                               $path =~ m{(?:^|/)edit_serv\.cgi$} ? 'fa-tune' : undef;
                     if ($icon) {
                         $label =~ s/<[^>]*>//g;
                         $label =~ s/^\s*\(?\s*|\s*\)?\s*$//g;
