@@ -46,6 +46,7 @@ sub theme_settings_raw
             'title' => &theme_text('settings_right_content_options'),
             'data'  => [
                        'settings_roundish_content',
+                       'settings_roundish_elements',
                        'settings_content_margin_multiplier',
                        'settings_right_table_force_single_column',
                        'settings_right_table_links_display',

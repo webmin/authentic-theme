@@ -2080,6 +2080,8 @@ sub header_html_data
       $theme_config{'settings_content_margin_multiplier_top'} .
       '" data-content-side-margin="' .
       $theme_config{'settings_content_margin_multiplier_side'} .
+      '" data-rounded-elements="' .
+      ($theme_config{'settings_roundish_elements'} eq 'false' ? '0' : '1') .
       '" data-editor-palette="' .
       $theme_config{'settings_cm_editor_palette'} .
       '" data-static-theme-version="' .

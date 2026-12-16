@@ -176,7 +176,7 @@ settings_side_slider_fixed_description=This option fixes the side slider to the 
 settings_roundish_slider=Rounded slider corners
 settings_side_slider_enabled=Enable slider
 settings_leftmenu_user_html=Show HTML snippet
-settings_roundish_radius_description=Controls the radius used for all rounded corners across the theme, including the content page, navigation menu, and side slider. It only has an effect when rounded corners are enabled in the corresponding configuration sections.
+settings_roundish_radius_description=Controls the radius used for all rounded corners across the theme, including the content page, navigation menu, side slider, and elements such as buttons and fields. It only has an effect when rounded corners are enabled in the corresponding configuration sections.
 
 theme_changelog=Changelog
 theme_conference=Theme Conference
@@ -1527,6 +1527,8 @@ settings_palette_auto_description=Automatically choose color palette based on op
 #26.10
 settings_right_content_options=Content page
 settings_roundish_content=Rounded content page corners
+settings_roundish_elements=Rounded element corners
+settings_roundish_elements_description=Rounds the corners of buttons, fields, tabs, boxes and table frames. Buttons joined in a group are rounded only at the two ends of the group.
 settings_content_margin_multiplier=Content page margin size
 settings_content_margin_multiplier_side=Side
 settings_content_margin_multiplier_top=Top

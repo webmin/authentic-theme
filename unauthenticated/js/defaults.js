@@ -14,6 +14,7 @@ var
 
     // Content page options
     settings_roundish_content = true,
+    settings_roundish_elements = true,
     settings_roundish_radius = 16,
     settings_content_margin_multiplier_top = 1,
     settings_content_margin_multiplier_side = 1,
