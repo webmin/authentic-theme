@@ -67,6 +67,8 @@ sub get_module
 sub set_module
 {
     my $module = get_module();
+    # Without this, init_config skips checking that the user may use the module
+    set_env('foreign_module_sec_check', $module);
     set_env('foreign_module_name', $module);
     set_env('foreign_root_directory', (get_env('document_root') . '/' . $module));
 }
