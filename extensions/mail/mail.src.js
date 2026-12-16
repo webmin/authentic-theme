@@ -2597,7 +2597,7 @@ const mail = (function() {
 
                     if (messages) {
                         let action = this.action(data[0], 1);
-                        messages = `&d=${messages.join('&d=')}`;
+                        messages = `&d=${messages.map(encodeURIComponent).join('&d=')}`;
                         $.post(_.path.extensions + '/mail/message.cgi?folder=' + folder_index + '&mark=' + action + messages + '');
 
                     } else {
@@ -2625,9 +2625,9 @@ const mail = (function() {
                         // Submit data for incompatible states
                         let link = _.path.extensions + '/mail/message.cgi?folder=' + folder_index + '&mark=starred&state=' + action + '';
                         starred.read.length &&
-                            $.post(link + `&d=${starred.read.join('&d=')}` + '');
+                            $.post(link + `&d=${starred.read.map(encodeURIComponent).join('&d=')}` + '');
                         starred.unread.length &&
-                            $.post(link + '' + `&d=${starred.unread.join('&d=')}` + '');
+                            $.post(link + '' + `&d=${starred.unread.map(encodeURIComponent).join('&d=')}` + '');
 
                     }
                 },
@@ -3098,9 +3098,9 @@ const mail = (function() {
                 }
 
                 actions = _.plugin.json_to_query(actions);
-                messages = `&d=${messages.join('&d=')}`;
+                messages = `&d=${messages.map(encodeURIComponent).join('&d=')}`;
                 refetch && (loader.start(), _.notification.hideAll());
-                $.post(target + hidden + actions + encodeURI(messages), function() {
+                $.post(target + hidden + actions + messages, function() {
                     if (reset) {
                         storage.reset();
                     }

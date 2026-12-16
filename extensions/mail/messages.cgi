@@ -128,7 +128,7 @@ $mails{'pagination_start'}   = $start;
 $mails{'pagination_end'}     = $end;
 $mails{'pagination_current'} = int($start / $perpage) + 1;
 
-my $link       = "index.cgi?folder=" . $in{'folder'};
+my $link       = "index.cgi?folder=" . urlize($in{'folder'});
 my $initial    = @mail - $start - $perpage + 1;
 my $percurrent = ($mails{'pagination_current'} * $perpage);
 $mails{'pagination_arrow_left'} =
