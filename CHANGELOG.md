@@ -1,6 +1,10 @@
 ## Changelog
 #### Version 26.90 (December, 2026)
+* Add rounded corners for buttons, fields, tabs, menus, boxes and tables, on by default with an option to turn it off
+* Add a new default layout for table links, showing each link as a tile with a small icon beside its title
 * Fix GPG key listing to use the configured Unix user in File Manager module
+
+<!--- separator --->
 
 #### Version 26.80 (November 21, 2026)
 * Add support for Terminal module color preferences
@@ -9,8 +13,6 @@
 * Fix spacing and borders in widgets, tables and tab panes
 * Fix zip download dropping symlinks and failing on dangling ones in File Manager module [webmin#1918](https://github.com/webmin/webmin/issues/1918)
 * Fix archive downloads to report the real archiving error in File Manager module
-
-<!--- separator --->
 
 #### Version 26.70 (September 20, 2026)
 * Add support for HTML signatures in Usermin
