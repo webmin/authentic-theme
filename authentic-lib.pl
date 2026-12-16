@@ -1602,8 +1602,8 @@ sub clear_theme_cache
         &webmin::detect_operating_system();
     }
 
-    # Remove EOL cache
-    if (defined($gconfig{'os_eol'})) {
+    # Remove EOL cache, admins only as it rewrites the global config
+    if ($root && defined($gconfig{'os_eol'})) {
         # Invalidate EOL cache
         &lock_file("$config_directory/config");
         foreach my $key (keys %gconfig) {
@@ -1664,8 +1664,8 @@ sub clear_theme_cache
         }
     }
 
-    # Clear potentially stuck menus and other cache
-    flush_webmin_caches();
+    # Clear potentially stuck menus and other shared cache, admins only
+    flush_webmin_caches() if ($root);
 
     # Clear session specific temporary files
     opendir(my $dir, $tmp_dir);
