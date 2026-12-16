@@ -666,6 +666,8 @@ sub theme_ui_help
 {
     my ($title) = @_;
     $title = &html_escape(&html_strip($title), 1);
+    # Bootstrap reads the title attribute as HTML when it opens the tooltip.
+    $title =~ s/\r?\n/&html_escape(&ui_br())/ge;
     return (
 "<sup class=\"ui_help\" data-container=\"body\" data-placement=\"auto right\" data-title=\"$title\" data-toggle=\"tooltip\"><i class=\"fa fa-question-circle cursor-help ui_help_icon\"></i></sup>"
     );
