@@ -1939,6 +1939,13 @@ sub theme_night_mode_login
     }
 }
 
+# Tell if buttons, fields, boxes and tables have rounded corners, which they
+# do unless the option is turned off
+sub theme_rounded_elements
+{
+    return $theme_config{'settings_roundish_elements'} eq 'false' ? 0 : 1;
+}
+
 sub theme_version
 {
     my ($version_type, $nocache) = @_;
@@ -2084,7 +2091,7 @@ sub header_html_data
       '" data-content-side-margin="' .
       $theme_config{'settings_content_margin_multiplier_side'} .
       '" data-rounded-elements="' .
-      ($theme_config{'settings_roundish_elements'} eq 'false' ? '0' : '1') .
+      theme_rounded_elements() .
       '" data-editor-palette="' .
       $theme_config{'settings_cm_editor_palette'} .
       '" data-static-theme-version="' .

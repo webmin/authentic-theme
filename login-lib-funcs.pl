@@ -82,7 +82,8 @@ $class .= ' pam_login' if ($type eq 'pam');
 &PrintHeader(&get_charset(), undef, get_login_auth_headers());
 
 # Print the HTML header
-print ui_tag_start('html', { 'class' => $class, 'data-bgs' => $bg });
+print ui_tag_start('html', { 'class' => $class, 'data-bgs' => $bg,
+			     'data-rounded-elements' => theme_rounded_elements() });
 embed_login_head();
 print ui_tag_start('body', { 'class' => $class, $tconfig{'inbody'} => undef });
 embed_overlay_prebody();

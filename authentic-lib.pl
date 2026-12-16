@@ -1427,6 +1427,7 @@ sub error_40x
       ( theme_night_mode() ? 'nightRider' :
           'gainsboro'
       ) .
+      '" data-rounded-elements="' . theme_rounded_elements() .
       '" class="error_40x">', "\n";
     embed_login_head(!$main::session_id);
     print '<body class="error_40x" ' . $tconfig{'inbody'} . '>' . "\n";

@@ -23,6 +23,7 @@ print '<html data-bgs="'
       ( theme_night_mode_login() ? 'nightRider' :
           'gainsboro'
       ) .
+      '" data-rounded-elements="' . theme_rounded_elements() .
       '" class="session_login">', "\n";
 embed_login_head();
 print '<body class="session_login">' . "\n";
