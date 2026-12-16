@@ -2063,7 +2063,8 @@ if (!supports_users()) {
 	}
 my ($username) = @_;
 my @uinfo = getpwnam($username);
-if (@uinfo) {
+# A process that already runs as a Unix user cannot become another one
+if (@uinfo && ($< == 0 || $uinfo[2] == $<)) {
 	switch_to_unix_user(\@uinfo);
 	}
 }

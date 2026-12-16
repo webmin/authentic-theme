@@ -382,6 +382,8 @@ sub switch_to_given_unix_user
     if ($username) {
         my @uinfo = getpwnam($username);
         if (@uinfo) {
+            # A process that already runs as a Unix user cannot become another one
+            return if ($< != 0 && $uinfo[2] != $<);
             switch_to_unix_user(\@uinfo)
               if ($username ne $remote_user);
             $ENV{'USER'} = $ENV{'LOGNAME'} = $username;
