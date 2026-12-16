@@ -2017,7 +2017,10 @@ my ($in, $env) = @_;
 if ($env->{'HTTP_REFERER'} && $env->{'HTTP_X_PJAX_URL'} &&
     $env->{'HTTP_X_PJAX_URL'} =~ /(\S*?\/link\.cgi\/\d+)/ &&
     $in->{'proxy-redirect'} =~ /\S+/) {
-    return $in->{'proxy-redirect'};
+    # Encode the URL so quotes cannot end the data-redirect attribute early
+    (my $redirect = $in->{'proxy-redirect'}) =~
+        s/([\s"'<>])/sprintf("%%%02X", ord($1))/ge;
+    return $redirect;
 }
 return undef;
 }
