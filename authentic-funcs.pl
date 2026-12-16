@@ -324,8 +324,11 @@ sub get_user_allowed_gpg_keys
             my $name  = $k->{'name'}->[0];
             $name =~ s/\(.*?\)//gs;
             if ($list_avoided_system_keys || (!$list_avoided_system_keys && !grep(/^$key$/, @keys_avoided))) {
+
+                # The label is inserted into the key dropdown as HTML, while key
+                # names and emails are free text chosen by whoever made the key
                 $keys_{ $k->{'key'} } =
-                  trim($name) . " ($k->{'email'}->[0] [$suser] [$key/$k->{'size'}, $k->{'date'}])";
+                  html_escape(trim($name) . " ($k->{'email'}->[0] [$suser] [$key/$k->{'size'}, $k->{'date'}])");
             }
         }
         return (\%keys_, $gpgpath);
