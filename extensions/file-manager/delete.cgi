@@ -121,6 +121,11 @@ foreach my $name (@entries_list) {
 			}
 
 		my $tdir = "$hdir/$tdirname/$cwd";
+		# The trash owner can swap its folders for links, so root works
+		# as that owner here and the links lead only where they can write
+		my @tu = $< == 0 ? getpwuid((stat($hdir))[4] || int($in{'uid'})) : ();
+		local $) = $tu[2] ? join(" ", $tu[3], $tu[3], other_groups($tu[0])) : $);
+		local $> = $tu[2] ? $tu[2] : $>;
 		my $mkpathr = &$mkpath_($tdir);
 		my $tfile;
 		if (!$mkpathr && (-e "$tdir/$name" || -l "$tdir/$name")) {
