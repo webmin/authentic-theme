@@ -787,7 +787,11 @@ if (post_has('xhr-')) {
 		print nice_size($in{'xhr-get_nice_size_sum'}, -1);
 		}
 	elsif ($in{'xhr-get_command_exists'} eq '1') {
-		print has_command($in{'xhr-get_command_exists_name'});
+		# Only look up plain command names. A path would tell the user
+		# whether a file exists outside the directories they may access.
+		my $name = $in{'xhr-get_command_exists_name'};
+		print has_command($name)
+			if (defined($name) && $name =~ /\A[\w.+\-]+\z/);
 		}
 	elsif ($in{'xhr-theme_temp_data'} eq '1') {
 		if ($in{'xhr-theme_temp_data_action'} eq 'set') {
