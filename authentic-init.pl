@@ -2336,7 +2336,8 @@ sub get_tgconfig_file
 sub get_tuconfig_file
 {
     my $oconfig = "$config_directory/$current_theme/settings-$remote_user";
-    return -r $oconfig ? $oconfig : "$oconfig.js";
+    # For login root.js, the old name without .js is root's settings file
+    return -r $oconfig && $remote_user !~ /\.js$/i ? $oconfig : "$oconfig.js";
 }
 
 sub http_x_request

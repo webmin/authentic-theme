@@ -123,7 +123,9 @@ my ($k) = @_;
 
 my %t;
 my $oconfig = "$config_directory/$current_theme/settings-$remote_user";
-read_file((-r $oconfig ? $oconfig : "$oconfig.js"), \%t);
+# Same file choice as get_tuconfig_file
+read_file((-r $oconfig && $remote_user !~ /\.js$/i ?
+	   $oconfig : "$oconfig.js"), \%t);
 
 if ($k) {
 	my $v = $t{$k};
