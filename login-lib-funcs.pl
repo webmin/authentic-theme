@@ -111,7 +111,7 @@ elsif ($in{'failed'}) {
 	# Two-factor authentication failed
 	if ($in{'twofactor_msg'}) {
 		print ui_alert(&theme_text('session_twofailed',
-			       $in{'twofactor_msg'}), 'warning',
+			       &html_escape($in{'twofactor_msg'})), 'warning',
 			       undef, { 'data-twofactor' => 1,
 			                'class' => 'faa-horizontal animated' });
 		}
