@@ -43,7 +43,7 @@ if (-r $module_custom_config_file) {
 
         # Used to return to the current section if needed
         my $section_next = $in{'section_curr'} || $in{'section_next'};
-        &redirect("mconfig.cgi?module=$module&section=$section_next");
+        &redirect("mconfig.cgi?module=$module&section=".&urlize($section_next));
     } else {
         &redirect("/$module/");
     }
