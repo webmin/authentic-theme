@@ -48,5 +48,5 @@ redirect_local('list.cgi?path='.
 	    $path_urlized.
 	    '&module=filemin'.
 	    '&error='.
-	    $error.
+	    urlize($error).
 	    extra_query());

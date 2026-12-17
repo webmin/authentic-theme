@@ -33,7 +33,7 @@ if (-e $to_file) {
 			text(
 				'filemanager_rename_exists',
 				html_escape($in{'name'}),
-				$path,
+				html_escape($path),
 				$text{'theme_xhred_global_'.$type.''}
 			)
 		)

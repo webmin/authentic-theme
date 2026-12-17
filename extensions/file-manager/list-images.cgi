@@ -42,7 +42,8 @@ else {
 	else {
 		unless (opendir(DIR, $cwd)) {
 			print_error(
-				"$text{'theme_xhred_global_error'}: [tt]`$cwd`[/tt]- $!."
+				"$text{'theme_xhred_global_error'}: [tt]`".
+				    html_escape($cwd)."`[/tt]- $!."
 			);
 			exit;
 			}

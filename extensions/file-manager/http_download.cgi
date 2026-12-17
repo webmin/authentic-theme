@@ -30,7 +30,8 @@ else {
 	$full = fm_checked_cwd_path_or_error($file);
 	if (-e $full) {
 		print_error(
-			text('filemanager_rename_exists', $file, $path,
+			text('filemanager_rename_exists', html_escape($file),
+				html_escape($path),
 				$text{'theme_xhred_global_file'}).
 			    "."
 		);
@@ -69,7 +70,7 @@ else {
 			    urlize($path).
 			    '&module=filemin'.
 			    '&success='.
-			    $success.
+			    urlize($success).
 			    extra_query());
 		}
 	}
