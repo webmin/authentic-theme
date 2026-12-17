@@ -524,8 +524,9 @@ if ($gconfig{'forgot_pass'} && !$in->{'failed'}) {
 			if ($in->{'forgot'});
 	($in->{'return'}) = $request_uri_u =~ /[?&]return=([^&]+)/;
 	($in->{'returned'}) = $request_uri_u =~ /[?&]returned-username=([^&#]*)/;
-	&login_return_filter($in);
 	}
+# A failed login keeps the return address from the query, so check it too
+&login_return_filter($in);
 }
 
 # print_login_container()
