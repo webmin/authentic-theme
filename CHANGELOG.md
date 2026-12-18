@@ -2,6 +2,7 @@
 #### Version 26.90 (December, 2026)
 * Add rounded corners for buttons, fields, tabs, menus, boxes and tables, on by default with an option to turn it off
 * Add a new default layout for table links, showing each link as a tile with a small icon beside its title
+* Add keyboard shortcut hints to menus in File Manager module
 * Fix GPG key listing to use the configured Unix user in File Manager module
 * Fix crafted links and forms running scripts on the login page
 * Fix various security issues in File Manager module and other theme features
