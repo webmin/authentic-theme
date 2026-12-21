@@ -1686,7 +1686,7 @@ sub theme_header_redirect_download
     print "</head>\n";
     my $script =
       '<form data-predownload action="' .
-      $url . '" method="post" name="redirect"></form><script type="application/javascript">setTimeout(function(){document.forms.redirect.submit()}, ' .
+      html_escape($url) . '" method="post" name="redirect"></form><script type="application/javascript">setTimeout(function(){document.forms.redirect.submit()}, ' .
       ($delay ? $delay . "000" : 0) . ');</script>';
     print "<body>\n";
     print $script . "\n";
