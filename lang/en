@@ -1529,7 +1529,6 @@ settings_palette_auto_description=Automatically choose color palette based on op
 settings_right_content_options=Content page
 settings_roundish_content=Rounded content page corners
 settings_roundish_elements=Rounded element corners
-settings_roundish_elements_description=Rounds the corners of buttons, fields, tabs, boxes and table frames. Buttons joined in a group are rounded only at the two ends of the group.
 settings_content_margin_multiplier=Content page margin size
 settings_content_margin_multiplier_side=Side
 settings_content_margin_multiplier_top=Top
