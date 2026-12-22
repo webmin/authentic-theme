@@ -127,7 +127,8 @@ sub get_extended_sysinfo
                       ) .
                       '" aria-controls="' . $info->{'id'} . '-' . $info->{'module'} . $x . '-collapse">
                               '
-                      . $formatted_title . '<span class="pull-right on-hover"><i class="fa fa-fw fa-times-thin" '
+                      . '<span class="panel-title-text">' . $formatted_title . '</span>'
+                      . '<span class="pull-right on-hover"><i class="fa fa-fw fa-times-thin" '
                       .
                       get_button_tooltip(theme_text('theme_xhred_tooltip_dashboard_panels_disable', $formatted_title),
                                          undef, 'auto right', undef, undef, '#system-status .panel-body') .
@@ -224,7 +225,8 @@ sub get_extended_sysinfo
               print_panel(
                 1,
                 'live_stats',
-"$theme_text{'theme_dashboard_accordion_live_stats'}<span class=\"pull-right on-hover\"><i class=\"fa fa-fw fa-times-thin\" "
+                '<span class="panel-title-text">' . $theme_text{'theme_dashboard_accordion_live_stats'} . '</span>'
+                  . '<span class="pull-right on-hover"><i class="fa fa-fw fa-times-thin" '
                   .
                   get_button_tooltip(
                                      theme_text('theme_xhred_tooltip_dashboard_panels_disable',
@@ -442,14 +444,14 @@ sub print_sysstats_panel_start
 
     print '<div id="system-status" class="panel panel-default dashboard" style="margin-bottom: 5px">' . "\n";
     print '<div class="panel-heading">'."\n";
-    my $debug_mode = theme_debug_mode() ? '&nbsp;&nbsp;<i class="fa2 fa2-bug fa-0_75x opacity-0_2"></i>' : "";
+    my $debug_mode = theme_debug_mode() ? '<i class="fa2 fa2-bug fa-0_75x opacity-0_2"></i>' : "";
+    my $account = $get_user_level eq '3';
     print '<h3 class="panel-title">'
       .
       ( $recollect . ''
           .
-          ( $get_user_level eq '3' ? (&$copy_to_clipboard('account') . $theme_text{'body_header1'}) :
-              (&$copy_to_clipboard('sysinfo') . $theme_text{'body_header0'})
-          ) .
+          &$copy_to_clipboard($account ? 'account' : 'sysinfo') .
+          '<span class="panel-title-text">' . $theme_text{$account ? 'body_header1' : 'body_header0'} . '</span>' .
           (1 == 1 ? &$submit_support_ticket() : undef) .
           '<span class="btn btn-transparent-link pull-right _theme_help_cnt"><i onclick="theme.help.show()" class="fa fa-fw fa2 fa2-question-circle _theme_help" '
               . get_button_tooltip($theme_config{'settings_hotkeys_active'} eq 'false' ? 'theme_xhred_global_help' : 'theme_xhred_hotkeys_help', undef, 'auto right', undef, undef, undef, '(')

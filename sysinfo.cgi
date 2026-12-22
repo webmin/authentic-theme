@@ -243,7 +243,9 @@ if ($get_user_level ne '3') {
         }
     }
     $commonmods_data .= ui_table_end();
-    print_panel(1, 'account_functions', $theme_text{'theme_left_mail_account_functions'}, ($commonmods_data));
+    print_panel(1, 'account_functions',
+                '<span class="panel-title-text">' . $theme_text{'theme_left_mail_account_functions'} . '</span>',
+                $commonmods_data);
 }
 print '</div>' . "\n";
 footer('stripped');
