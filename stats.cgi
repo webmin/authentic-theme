@@ -13,6 +13,8 @@ our ($config_directory, $current_theme, $root_directory, $var_directory,
 
 my $parent_path = $ENV{'HTTP_COMPLETE_WEBMIN_PATH'} || $ENV{'HTTP_WEBMIN_PATH'} || '';
 my $link_proxy = $parent_path =~ /\/link\.cgi\/\d+/ ? 1 : 0;
+# Client certificate logins have no Webmin session ID.
+my $needs_backend_key = $link_proxy || !$main::session_id;
 
 sub print_stats_json
 {
@@ -87,6 +89,9 @@ foreach my $k (keys %miniserv) {
         ($host) = $host =~ /.*host=([^ ]+).*/;
         next if (!$host);
 
+        # Can the current user connect to this socket?
+        next if ($miniserv{$k} !~ /\bbuser=\Q$base_remote_user\E(?:\s|$)/);
+
         # Is this socket still active?
         my $err;
         open_socket($host, $port, my $fh, \$err);
@@ -94,7 +99,7 @@ foreach my $k (keys %miniserv) {
         my %rv = ( success => 1, port => $port, new => 0,
                    socket => $get_socket->($port),
                    errlog => $get_logfile->($port) );
-        if ($link_proxy) {
+        if ($needs_backend_key) {
             my ($backend_session) = $miniserv{$k} =~ /\bbackend_session=(\S+)/;
             next if (!$backend_session);
             $rv{'session'} = $backend_session;
@@ -105,9 +110,9 @@ foreach my $k (keys %miniserv) {
 }
 
 # Allocate port
-my $websocket_session_id = $link_proxy ? generate_miniserv_websocket_token() : $main::session_id;
+my $websocket_session_id = $needs_backend_key ? generate_miniserv_websocket_token() : $main::session_id;
 my $port = allocate_miniserv_websocket(
-    $current_theme, $base_remote_user, ($link_proxy ? $websocket_session_id : undef));
+    $current_theme, $base_remote_user, ($needs_backend_key ? $websocket_session_id : undef));
 
 # Launch the stats server
 my $server_name = "stats.pl";
@@ -121,7 +126,7 @@ my $session_id_q = quotemeta($main::session_id);
 my $websocket_session_id_q = quotemeta($websocket_session_id);
 my $statsserver_cmd_q = quotemeta($statsserver_cmd);
 my $logfile_q = quotemeta($logfile);
-my $extra_env = $link_proxy ? "WEBSOCKET_SESSION_ID=$websocket_session_id_q " : "";
+my $extra_env = $needs_backend_key ? "WEBSOCKET_SESSION_ID=$websocket_session_id_q " : "";
 my $rs = system_logged(
     "SESSION_ID=$session_id_q ".
     $extra_env.
@@ -131,7 +136,7 @@ my $rs = system_logged(
 # Return the result
 my %rv = ( success => !$rs, port => $port, socket => $get_socket->($port),
            new => 1, errlog => $logfile );
-$rv{'session'} = $websocket_session_id if ($link_proxy);
+$rv{'session'} = $websocket_session_id if ($needs_backend_key);
 print_stats_json(\%rv, $rv{'success'});
 
 # Make sure the server is up
