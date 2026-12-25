@@ -1563,7 +1563,8 @@ const mail = (function() {
 
                                                     // Discard the draft
                                                     purge: function(id, folder, message) {
-                                                        fetch(`${xtarget.delete}&id=${id}&folder=${folder}&d=${message}`, _.fetch.options).then(r => {
+                                                        // The delete handler only accepts POST requests
+                                                        fetch(`${xtarget.delete}&id=${id}&folder=${folder}&d=${message}`, Object.assign({ method: 'POST' }, _.fetch.options)).then(r => {
                                                             r.text().then(() => {
                                                                 draft.refresh();
                                                             });
