@@ -1411,7 +1411,7 @@ sub get_button_key_style
              ) &&
              !string_contains($keys, "uninstall"))
     {
-        $class = "success ";
+        $class = $keys eq "missing_now" ? "warning " : "success ";
         $icon  = "package-install fa-1_25x";
     } elsif (string_contains($keys, "user_priv_create_view") ||
              string_contains($keys, "dbase_addview")) {
