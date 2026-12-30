@@ -541,7 +541,7 @@ sub theme_generate_icon
         print '<div class="col-xs-1 small-icons-container' .
           (!$_[6] && !$_[7] ? ' forged-xx-skip' : ' gl-icon-container') .
           '' . (!$grayscaled_table_icons && ' grayscaled') . '' . (!$animate_table_icons && ' animated') .
-          '" data-title="' . $title . '" data-toggle="tooltip" data-container="body">';
+          '" data-title="' . html_escape($title) . '" data-toggle="tooltip" data-container="body">';
         if ($_[6] || $_[7]) {
             if ($_[6]) {
                 print "<span class='hidden-forged hidden-forged-6'>$_[6]</span>\n";
@@ -551,7 +551,7 @@ sub theme_generate_icon
 "<span style='position: absolute; top:-2px; right: 2px;' class='hidden-forged hidden-forged-7 hidden-forged-7-small'>$_[7]</span>\n";
             }
         }
-        print "<a href=\"$link\" class=\"icon_link\">" . $image;
+        print "<a href=\"$link\" class=\"icon_link\"" . ($href ? " $href" : "") . ">" . $image;
         print "<span class=\"hidden\">$title</span></a>\n";
         print '</div>';
     } else {
@@ -567,9 +567,9 @@ sub theme_generate_icon
 "<span style='position: absolute; top:3px; right: 4px;' class='hidden-forged hidden-forged-7'>$_[7]</span>\n";
             }
         }
-        print "<a href=\"$link\" class=\"icon_link\" data-title=\""
+        print "<a href=\"$link\" class=\"icon_link\"" . ($href ? " $href" : "") . " data-title=\""
           .
-          ( ($_[6] || $_[7]) ? $title :
+          html_escape( ($_[6] || $_[7]) ? $title :
               (string_contains($title, '<tt') ? "<span class='word-break-all'>$title</span>" : undef)
           ) .
           "\" data-toggle=\"tooltip\" data-placement=\"auto bottom\" data-container=\"body\" " .
