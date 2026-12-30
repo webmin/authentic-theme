@@ -1760,7 +1760,8 @@ sub content
     print '</button>' . "\n";
     print '</div>' . "\n";
 
-    # Navigation
+    # Only the page rendering the navigation should consume a saved link.
+    our $server_x_goto = get_theme_temp_data('goto');
     do($ENV{'THEME_ROOT'} . "/navigation-lib.pl");
     print "<aside style=\"$nav_styles_extra\" id=\"sidebar\" class=\"hidden-xs\">\n";
     print_switch();
@@ -1841,20 +1842,6 @@ sub update_notice
           </div>
        </div>';
     return $changelog_content;
-}
-
-sub get_cookies
-{
-
-    my @r = split /; /, get_env('http_cookie');
-    my %c;
-
-    foreach (@r) {
-        my ($k, $v) = split /=/, $_;
-        $c{$k} = $v;
-    }
-
-    return %c;
 }
 
 sub get_access_data

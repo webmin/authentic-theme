@@ -22,7 +22,6 @@ our (@theme_bundle_css,
      $has_usermin,
      $has_virtualmin,
      $http_x_url,
-     $server_x_goto,
      $xnav,
      %config,
      %gaccess,
@@ -917,7 +916,7 @@ sub init_vars
     # Set webprefix that should be used by the theme
     our ($theme_webprefix, $theme_server_webprefix) = theme_get_webprefix_local('array');
 
-    our $xnav = "xnavigation=1";
+    our $xnav = $theme_info->{'nomodcall'} || 'xnavigation=1';
 
     # Prevent browsers from reusing heuristically cached full page responses,
     # as they embed one-time state, like the on-load target page stored on
@@ -929,11 +928,6 @@ sub init_vars
 
     our %gaccess = &get_module_acl();
     our $title   = &get_html_framed_title();
-    our %cookies = get_cookies();
-
-    my $server_x_goto_ = get_theme_temp_data('goto');
-    $server_x_goto = $server_x_goto_ if ($server_x_goto_);
-
 }
 
 sub check_pro_package
@@ -2224,6 +2218,31 @@ sub get_env
 {
     my ($key) = @_;
     return $ENV{ uc($key) };
+}
+
+# Save the destination approved by Webmin until the browser loads the root page.
+sub theme_save_navigation
+{
+    my ($url) = @_;
+    return if (!$main::session_id || !$remote_user);
+
+    $url = navigation_link_clean($url);
+    my $salt = substr(encode_base64($main::session_id), 0, 6);
+    $salt =~ tr/A-Za-z0-9//cd;
+
+    # Keep separate files for links opened in multiple tabs.
+    my $id = $url;
+    $id =~ s/cgi//g;
+    $id =~ tr/A-Za-z0-9//cd;
+    $id = time() . encode_base64($id, 'noeol');
+    $id =~ tr/A-Za-z0-9//cd;
+    $id = substr($id, 0, 128);
+
+    eval {
+        local $main::error_must_die = 1;
+        my $file = '.theme_' . $salt . '_' . $id . '_' . get_product_name() . '_goto_' . $remote_user;
+        write_file(tempname($file), { 'goto' => $url });
+    };
 }
 
 sub set_theme_temp_data
