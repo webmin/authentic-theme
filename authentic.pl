@@ -1584,8 +1584,10 @@ sub theme_redirect
         return;
     }
 
-    # Clean redirected links query string if requested
-    if ($request_uri =~ /no-query=string/) {
+    # Dashboard forms request a clean redirect, but the package updater
+    # needs its own query string to know which packages to update.
+    if ($request_uri =~ /no-query=string/ &&
+        $arg2 !~ m{^[^?#]*/package-updates/update\.cgi\?}) {
         my $nocache = "no-cache=1";
         $arg1 =~ s/\.cgi.*/.cgi/;
         $arg2 =~ s/\.cgi.*/.cgi/;
