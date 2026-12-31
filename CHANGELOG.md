@@ -1,4 +1,17 @@
 ## Changelog
+#### Version 26.91 (December 30, 2026)
+* Fix opening the wrong page after duplicating a tab or switching products
+* Fix icon links ignoring requests to open in a new tab
+* Fix email attachments opening inside the theme on Ctrl-click or middle-click
+* Fix attachment names being interpreted as HTML in icon tooltips
+* Fix opening the default Cloudmin guest in a new tab
+* Fix discarded email drafts remaining in Usermin
+* Fix HTML email printing to keep message content isolated from Webmin and Usermin
+* Fix overlapping buttons in alerts and uneven spacing in forms
+* Fix double borders around schedule lists and table headings
+* Fix uneven row highlighting in nested tables and misaligned arrows for moving rows [webmin#2953](https://github.com/webmin/webmin/issues/2953)
+* Fix "Upgrade Webmin Now" on the dashboard showing "No packages selected" [#1741](https://github.com/webmin/authentic-theme/issues/1741)
+
 #### Version 26.90 (December 21, 2026)
 * Add rounded corners for buttons, fields, tabs, menus, boxes and tables, on by default with an option to turn it off
 * Add a new default layout for table links, showing each link as a tile with a small icon beside its title
